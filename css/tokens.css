@@ -1,0 +1,253 @@
+/* ==========================================================================
+   FONDAZIONE PLART — DESIGN TOKENS & ARCHITECTURAL FOUNDATION
+   Preserves authentic Plart identity:
+   Gallery White (#FFFFFF) · Archival Black (#0A0A0A)
+   Plart Acid Lime (#C0DF16) · Plart Polymer Orange (#FF8A3D)
+   ========================================================================== */
+
+:root {
+  /* Core Brand Palette (Hex + OKLCH perceptual refinement) */
+  --plart-white: #FFFFFF;
+  --plart-plaster: #F4F4EF;
+  --plart-stone: #EAEAE3;
+  --plart-black: #0A0A0A;
+  --plart-chamber: #131311;
+  --plart-charcoal: #1E1E1B;
+
+  /* Signature Brand Accents (authentic fondazioneplart.it hues) */
+  --plart-lime: #C0DF16;
+  --plart-lime-hover: #D0EE26;
+  --plart-lime-ink: #475400;        /* Accessible AA+ lime-olive ink on white (7.4:1) */
+  --plart-orange: #FF8A3D;
+  --plart-orange-hover: #FF9C5B;
+  --plart-orange-ink: #AD3F00;      /* Accessible AA+ burnt-orange ink on white (5.8:1) */
+
+  /* Semantic Surface & Ink Tokens */
+  --bg-page: var(--plart-white);
+  --bg-subtle: var(--plart-plaster);
+  --bg-elevated: var(--plart-white);
+  --bg-dark: var(--plart-black);
+  --bg-dark-elevated: var(--plart-chamber);
+
+  --ink-primary: var(--plart-black);
+  --ink-secondary: #3B3B36;         /* ~11.2:1 on white */
+  --ink-muted: #585850;             /* ~7.0:1 on white */
+  --ink-on-dark: #F7F7F2;           /* ~18.5:1 on #0A0A0A */
+  --ink-on-dark-muted: #B6B6AC;     /* ~9.8:1 on #0A0A0A */
+  --ink-on-lime: var(--plart-black);/* ~13.4:1 AAA */
+  --ink-on-orange: var(--plart-black);/* ~8.8:1 AAA */
+
+  --border-hairline: rgba(10, 10, 10, 0.14);
+  --border-strong: rgba(10, 10, 10, 0.32);
+  --border-dark-hairline: rgba(247, 247, 242, 0.16);
+  --border-dark-strong: rgba(247, 247, 242, 0.34);
+
+  /* Status & Feedback */
+  --status-open: #2B7A0B;
+  --status-closed: #B3261E;
+  --focus-ring-light: #0A0A0A;
+  --focus-ring-dark: #C0DF16;
+
+  /* Typography — Archivo (Display) · Hanken Grotesk (Body) · JetBrains Mono (Specimen Data) */
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Hanken Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale (rem-based to honor browser zoom & 14px minimum floor) */
+  --text-xs: 0.875rem;                                    /* 14px strict accessibility floor */
+  --text-sm: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);    /* 15–16px */
+  --text-base: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);  /* 16–17px */
+  --text-lead: clamp(1.125rem, 1.03rem + 0.42vw, 1.375rem);/* 18–22px */
+  --text-h3: clamp(1.3125rem, 1.15rem + 0.72vw, 1.8125rem);/* 21–29px */
+  --text-h2: clamp(2.05rem, 1.45rem + 2.6vw, 3.65rem);    /* 33–58px */
+  --text-h1: clamp(2.75rem, 1.75rem + 4.4vw, 5.5rem);     /* 44–88px (under 6rem ceiling) */
+
+  /* Spacing & Layout Rhythm */
+  --container-max: 1380px;
+  --gutter: clamp(1.25rem, 3.6vw, 3.25rem);
+  --section-py: clamp(4.5rem, 8.5vw, 8.25rem);
+  --header-utility-h: 36px;
+  --header-main-h: 72px;
+  --header-total-h: 108px;
+
+  /* Elevation & Geometry */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-modal: 0 28px 64px rgba(10, 10, 10, 0.24), 0 4px 16px rgba(10, 10, 10, 0.12);
+  --shadow-elevated: 0 14px 36px rgba(10, 10, 10, 0.08);
+
+  /* Motion Curves & Durations */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-ui: cubic-bezier(0.2, 0, 0, 1);
+  --dur-fast: 150ms;
+  --dur-ui: 250ms;
+  --dur-panel: 380ms;
+}
+
+/* ==========================================================================
+   BASE RESET & BROWSER SURFACE THEMING
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-padding-top: calc(var(--header-total-h) + 24px);
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-page);
+  color: var(--ink-primary);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--ink-primary);
+  background-color: var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+/* Custom Browser Surfaces (Selection, Scrollbar, Caret, Links, Focus) */
+::selection {
+  background-color: var(--plart-lime);
+  color: var(--plart-black);
+}
+
+::-moz-selection {
+  background-color: var(--plart-lime);
+  color: var(--plart-black);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--plart-orange-ink);
+  font: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--plart-plaster);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2C2C28;
+  border: 2px solid var(--plart-plaster);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--plart-black);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* High-Contrast Accessible Focus Rings (WCAG 2.2 AA / AAA) */
+:focus-visible {
+  outline: 2px solid var(--focus-ring-light);
+  outline-offset: 3px;
+}
+
+.theme-dark :focus-visible,
+[data-surface="dark"] :focus-visible {
+  outline-color: var(--focus-ring-dark);
+}
+
+/* Skip to Content Link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  background: var(--plart-lime);
+  color: var(--plart-black);
+  font-family: var(--font-display);
+  font-weight: 700;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+  border: 2px solid var(--plart-black);
+  transition: top var(--dur-fast) var(--ease-ui);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

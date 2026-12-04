@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fondazione Plart — Museo della Plastica, Design e Arte Contemporanea · Napoli &amp; Torino</title>
+  <meta name="description" content="Fondazione Plart: il primo museo europeo dedicato a plastiche storiche, Design Radicale, arte contemporanea, galleria immersiva Plart Vision e centro internazionale di restauro dei polimeri tra Napoli e Torino.">
+
+  <!-- Typography: Archivo (Variable Display) · Hanken Grotesk (Body) · JetBrains Mono (Specimen Data) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62.5..125,400..900;1,100,400..700&family=Hanken+Grotesk:ital,wght@0,400..800;1,400..600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipLink">Vai al contenuto principale</a>
+
+  <!-- ======================================================================
+       TWO-TIER INSTITUTIONAL HEADER (Reordered to Match Museum Hierarchy)
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="utility-bar" data-surface="dark">
+      <div class="container utility-bar__inner">
+        <div class="utility-bar__left">
+          <span class="live-status" id="live-status" aria-live="polite">
+            <span class="live-status__dot" id="live-status-dot" aria-hidden="true"></span>
+            <span id="live-status-text">Museo Plart · Napoli</span>
+          </span>
+          <a href="#visita" class="utility-link utility-hide-sm" data-i18n="nav.addressShort">Napoli · Via Martucci 48 | Torino · Via Cigna 112</a>
+        </div>
+        <div class="utility-bar__right">
+          <button type="button" class="utility-link" style="background:none;border:0;padding:0;font-size:inherit;" data-open-info="press" data-i18n="nav.press">Area stampa</button>
+          <a href="proposta-restyling.html" class="utility-link utility-link--pitch" data-i18n="nav.auditLink">Dossier restyling</a>
+          <div class="lang-switch" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-switch__btn" data-lang="it" aria-pressed="true">IT</button>
+            <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <div class="container nav-bar__inner">
+        <a href="#top" class="brand-wordmark" aria-label="Fondazione Plart — Home">
+          <img class="brand-logo" src="assets/images/logo-official.png" alt="Fondazione Plart">
+        </a>
+
+        <nav aria-label="Navigazione principale">
+          <ul class="nav-list">
+            <li class="nav-item"><a class="nav-link" href="#programma" data-i18n="nav.program">Programma</a></li>
+            <li class="nav-item"><a class="nav-link" href="#plart-vision" data-i18n="nav.vision">Plart Vision</a></li>
+
+            <li class="nav-item" data-dropdown>
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-collezione">
+                <span data-i18n="nav.collection">Collezione</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+              </button>
+              <div class="nav-dropdown" id="dd-collezione" role="region"></div>
+            </li>
+
+            <li class="nav-item"><a class="nav-link" href="#visita" data-i18n="nav.visit">Visita</a></li>
+            <li class="nav-item"><a class="nav-link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
+            <li class="nav-item"><a class="nav-link" href="#ricerca" data-i18n="nav.research">Ricerca</a></li>
+
+            <li class="nav-item nav-item--align-right" data-dropdown>
+              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-fondazione">
+                <span data-i18n="nav.foundation">La Fondazione</span>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
+              </button>
+              <div class="nav-dropdown" id="dd-fondazione" role="region"></div>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="open-search" aria-label="Cerca nel museo" title="Cerca (⌘K)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20L16.2 16.2"/>
+            </svg>
+          </button>
+          <a href="#visita" class="btn btn--primary btn--nav-cta" data-i18n="nav.ctaVisit">Pianifica la visita</a>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="open-mobile-menu" aria-label="Apri il menu di navigazione" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 6H21M3 12H21M3 18H21"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Opaque Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer__head">
+      <a href="#top" class="brand-wordmark" aria-label="Fondazione Plart">
+        <img class="brand-logo" src="assets/images/logo-official.png" alt="Fondazione Plart">
+      </a>
+      <button type="button" class="icon-btn" id="close-mobile-menu" aria-label="Chiudi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <ul class="mobile-drawer__nav">
+      <li><a class="mobile-drawer__link" href="#programma" data-i18n="nav.program">Programma</a></li>
+      <li><a class="mobile-drawer__link" href="#plart-vision" data-i18n="nav.vision">Plart Vision</a></li>
+      <li><a class="mobile-drawer__link" href="#collezione" data-i18n="nav.collection">Collezione</a></li>
+      <li><a class="mobile-drawer__link" href="#visita" data-i18n="nav.visit">Visita</a></li>
+      <li><a class="mobile-drawer__link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
+      <li><a class="mobile-drawer__link" href="#ricerca" data-i18n="nav.research">Ricerca</a></li>
+      <li><a class="mobile-drawer__link" href="#fondazione" data-i18n="nav.foundation">La Fondazione</a></li>
+    </ul>
+    <div class="mobile-drawer__footer">
+      <a href="#visita" class="btn btn--lime" data-i18n="nav.ctaVisit">Pianifica la visita</a>
+      <a href="proposta-restyling.html" class="btn btn--outline" data-i18n="nav.auditLink">Dossier restyling</a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT — VISITOR-FIRST INTERNATIONAL MUSEUM HIERARCHY
+       1. Hero -> 2. Programma (Panoramic Gallery) -> 3. Plart Vision
+       -> 4. Collezione (Visual Strip + Atlas + 12 Uniform Works)
+       -> 5. Visita (Napoli & Torino) -> 6. Didattica (Equal Split + 4 Photos)
+       -> 7. Ricerca (Equal Split) -> 8. La Fondazione (Sedi, Governance & Rete)
+       ====================================================================== -->
+  <main id="main">
+
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+      <div class="hero__prism" aria-hidden="true">
+        <div class="hero__prism-lime" data-hero-prism></div>
+        <div class="hero__prism-orange" data-hero-prism></div>
+      </div>
+
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <div class="hero__meta-row" data-hero-stagger>
+              <span class="hero__milestone" data-i18n="hero.anniversaryBadge">18° Anniversario · 2008–2026</span>
+              <span class="mono" data-i18n="hero.locationTag">Via G. Martucci 48, Napoli · Via F. Cigna 112, Torino</span>
+            </div>
+
+            <h1 class="hero__title" data-hero-stagger data-i18n="hero.title">Plastica, Arte, Ricerca.</h1>
+
+            <p class="hero__lead" data-hero-stagger data-i18n="hero.lead">
+              Il primo museo europeo dedicato alla storia dei polimeri, al design radicale e alla conservazione scientifica della materia contemporanea. Oltre 2.000 opere dal 1855 a oggi tra Napoli e il polo culturale di Torino.
+            </p>
+
+            <div class="hero__actions" data-hero-stagger>
+              <a href="#visita" class="btn btn--primary">
+                <span data-i18n="hero.ctaPrimary">Orari e biglietti</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg>
+              </a>
+              <a href="#collezione" class="btn btn--outline" data-i18n="hero.ctaSecondary">Esplora la collezione</a>
+            </div>
+          </div>
+
+          <div class="hero__media-wrap" data-hero-media>
+            <figure class="hero__frame" style="margin:0;">
+              <img class="hero__img" id="hero-main-img" src="assets/images/hero-gallery.jpg" alt="Sale voltate della Fondazione Plart a Napoli con Cactus Gufram, Capitello, Pratone e sala conferenze" loading="eager">
+              <figcaption class="hero__caption">
+                <span class="hero__caption-dot" aria-hidden="true"></span>
+                <span>Museo Plart, Napoli — Collezione Permanente &amp; Plart Vision</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="hero__strip" id="hero-strip"></div>
+      </div>
+    </section>
+
+    <!-- 2. PROGRAMMA E MOSTRE (Expanding Panoramic Gallery + Archive List) -->
+    <section class="section section--bordered" id="programma">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="program.title">Programma e Mostre</h2>
+          <p class="section-subtitle" data-i18n="program.subtitle">
+            Esposizioni temporanee, dialoghi sul design, restauri aperti al pubblico e rassegne internazionali dal 2008 al 2026.
+          </p>
+        </header>
+
+        <div class="filter-bar" id="program-filters" role="group" aria-label="Filtra il programma"></div>
+
+        <!-- Expanding Panoramic Showcase for Featured Exhibitions -->
+        <div class="pano-gallery" id="program-panoramic"></div>
+
+        <!-- Editorial Archive Rows -->
+        <div class="exhibition-list" id="program-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. PLART VISION — IMMERSIVE DARK MULTIMEDIA CHAMBER (Elevated in Hierarchy) -->
+    <section class="section section--dark vision-section" id="plart-vision" data-surface="dark">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="vision.title">Plart Vision</h2>
+          <p class="section-subtitle" data-i18n="vision.subtitle">
+            Il secolo della plastica in 100 metri quadrati di proiezioni ad alta definizione, suono multidirezionale, teche olografiche e catalogo digitale interattivo.
+          </p>
+        </header>
+
+        <div class="vision-grid">
+          <figure class="vision-visual" style="margin:0;">
+            <img id="vision-main-img" src="assets/images/vision-room.jpg" alt="Galleria multimediale immersiva Plart Vision con proiezioni sulle volte" loading="lazy">
+            <figcaption class="vision-visual__bar">
+              <span class="mono" id="vision-active-spec">Proiezione sincronizzata 360° · Audio direzionale</span>
+              <span class="mono">100 mq · Chiaia, Napoli</span>
+            </figcaption>
+          </figure>
+
+          <div class="vision-right-col">
+            <div class="vision-chapters" id="vision-chapters"></div>
+            <div class="vision-footer">
+              <p class="vision-credit" data-i18n="vision.credit">Galleria multimediale permanente realizzata con Capware Lab e il sostegno della Regione Campania.</p>
+              <a href="#visita" class="btn btn--lime">
+                <span data-i18n="vision.ctaTicket">Biglietto cumulativo €10</span>
+                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LA COLLEZIONE PERMANENTE (Visual Strip + Polymer Atlas + 12 Uniform Works) -->
+    <section class="section section--subtle section--bordered" id="collezione">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="collection.title">La Collezione Permanente</h2>
+          <p class="section-subtitle" data-i18n="collection.subtitle">
+            Frutto di decenni di ricerca di Maria Pia Incutti e Salvatore Paliotto, la raccolta mette in dialogo il design anonimo del quotidiano con i capolavori del Radical Design e dell'arte contemporanea.
+          </p>
+        </header>
+
+        <div class="quote-band">
+          <blockquote style="margin:0;">
+            <p class="quote-band__text" data-i18n="collection.quote"></p>
+            <cite class="quote-band__cite" data-i18n="collection.quoteAuthor"></cite>
+          </blockquote>
+          <div class="recognitions-mini" id="recognitions-list"></div>
+        </div>
+
+        <!-- Horizontal Visual Strip ("Dentro il Museo — Percorso Visivo") -->
+        <div class="visual-strip-block" id="percorso-visivo">
+          <div class="strip-head">
+            <div>
+              <h3 data-i18n="collection.stripTitle">Dentro il Museo — Percorso Visivo</h3>
+              <p data-i18n="collection.stripHint">Scorri lateralmente per attraversare teche storiche, installazioni e icone del design.</p>
+            </div>
+            <div class="strip-controls">
+              <div class="strip-progress-track" aria-hidden="true">
+                <div class="strip-progress-fill" id="strip-progress"></div>
+              </div>
+              <button type="button" class="icon-btn" id="strip-prev" aria-label="Scorri a sinistra">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4L7 10L13 16"/></svg>
+              </button>
+              <button type="button" class="icon-btn" id="strip-next" aria-label="Scorri a destra">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L13 10L7 16"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="strip-track" id="visual-strip-track" tabindex="0" aria-label="Galleria fotografica orizzontale del Museo Plart"></div>
+        </div>
+
+        <!-- Interactive Chronological Polymer Atlas -->
+        <div class="polymer-atlas" id="atlante">
+          <div class="atlas-header">
+            <h3 data-i18n="collection.atlasTitle">Atlante Cronologico dei Polimeri</h3>
+            <p data-i18n="collection.atlasHint">Seleziona un materiale per scoprire formula, storia industriale e manufatti conservati in museo.</p>
+          </div>
+          <div class="polymer-rail" id="polymer-rail" role="tablist" aria-label="Cronologia dei polimeri"></div>
+          <div class="polymer-panel" id="polymer-panel" role="tabpanel" aria-live="polite"></div>
+        </div>
+
+        <!-- 12 Uniform Collection Works (Fixed 3-Column Grid — Zero Size Jump!) -->
+        <div class="atlas-header" id="opere" style="margin-bottom:1.25rem;">
+          <h3 data-i18n="collection.worksTitle">Opere e Nuclei Principali</h3>
+        </div>
+        <div class="filter-bar" id="works-filters" role="group" aria-label="Filtra la collezione"></div>
+        <div class="works-grid" id="works-grid"></div>
+      </div>
+    </section>
+
+    <!-- 5. VISITA IL MUSEO (Elevated right after Collection — Napoli + Torino!) -->
+    <section class="section section--bordered" id="visita">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="visit.title">Visita il Museo</h2>
+          <p class="section-subtitle" data-i18n="visit.subtitle">
+            Orari, tariffe, convenzioni e collegamenti per raggiungere la sede museale di Napoli e il polo di Torino.
+          </p>
+        </header>
+
+        <div class="visit-top-grid">
+          <div class="hours-card">
+            <h3 data-i18n="visit.hoursTitle">Orari di apertura — Napoli</h3>
+            <table class="hours-table" id="hours-table"></table>
+            <p class="hours-note" id="hours-note"></p>
+            <div class="tariff-summary" id="tariff-summary"></div>
+          </div>
+
+          <div class="calc-card">
+            <h3 data-i18n="visit.calcTitle">Calcolatore biglietti e convenzioni</h3>
+            <form class="calc-form" id="ticket-calc-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="calc-route" data-i18n="visit.routeLabel">Percorso scelto</label>
+                <select class="field-control" id="calc-route" name="route"></select>
+              </div>
+              <div class="field-row-2">
+                <div class="field-group">
+                  <label class="field-label" for="calc-tier" data-i18n="visit.tierLabel">Tipologia visitatore</label>
+                  <select class="field-control" id="calc-tier" name="tier"></select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="calc-conv" data-i18n="visit.convLabel">Convenzione / Pass</label>
+                  <select class="field-control" id="calc-conv" name="convention"></select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="calc-qty" data-i18n="visit.qtyLabel">Numero visitatori</label>
+                <input class="field-control tabular" type="number" id="calc-qty" name="qty" min="1" max="50" value="2" inputmode="numeric">
+              </div>
+
+              <div class="calc-result" role="status" aria-live="polite">
+                <div>
+                  <span style="font-size:var(--text-xs);color:var(--ink-on-dark-muted);" data-i18n="visit.totalLabel">Stima in biglietteria</span>
+                  <div class="calc-result__detail" id="calc-breakdown"></div>
+                </div>
+                <div class="calc-result__amount" id="calc-total">€ 20,00</div>
+              </div>
+              <p style="font-size:var(--text-xs);color:var(--ink-muted);" data-i18n="visit.calcNote"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="visit-lower-grid">
+          <div>
+            <h3 style="font-size:var(--text-h3);font-weight:800;margin-bottom:0.5rem;" data-i18n="visit.gettingThereTitle">Sedi e Come Arrivare</h3>
+            <div class="transit-list" id="transit-list"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size:var(--text-h3);font-weight:800;margin-bottom:0.5rem;" data-i18n="visit.guideTitle">Guida Digitale del Museo</h3>
+            <p style="font-size:var(--text-sm);color:var(--ink-secondary);" data-i18n="visit.guideDesc"></p>
+            <div class="guide-stops" id="digital-guide-stops"></div>
+          </div>
+        </div>
+
+        <div class="faq-section">
+          <h3 data-i18n="visit.faqTitle">Domande frequenti</h3>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. DIDATTICA, SCUOLE E WORKSHOP (50/50 Equal-Height Split + 4 UNIQUE Photos) -->
+    <section class="section section--subtle section--bordered" id="didattica">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="education.title">Didattica, Scuole e Workshop</h2>
+          <p class="section-subtitle" data-i18n="education.subtitle">
+            Percorsi educativi interattivi per scuole di ogni ordine e grado, tirocini universitari e laboratori creativi dedicati al design, alla chimica dei polimeri e all'economia circolare.
+          </p>
+        </header>
+
+        <div class="filter-bar" id="edu-tabs" role="tablist" aria-label="Percorsi didattici"></div>
+        <div class="edu-shell" id="edu-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7. CENTRO DI RICERCA E LABORATORIO DI RESTAURO (50/50 Equal-Height Split) -->
+    <section class="section section--bordered" id="ricerca">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="research.title">Centro di Ricerca e Laboratorio di Restauro</h2>
+          <p class="section-subtitle" data-i18n="research.subtitle">
+            La plastica sembra indistruttibile, ma i polimeri storici sono tra i materiali più fragili dell'arte contemporanea. Dal 2008 il laboratorio del Plart sviluppa protocolli scientifici per la diagnostica e la conservazione.
+          </p>
+        </header>
+
+        <div class="research-split">
+          <div class="research-photo-block">
+            <div class="research-photo">
+              <img id="research-main-img" src="assets/images/lab-conservazione.jpg" alt="Restauratrice nel laboratorio scientifico di conservazione delle materie plastiche della Fondazione Plart" loading="lazy">
+            </div>
+            <article class="case-study-box">
+              <p class="case-study-box__meta" data-i18n="research.caseTitle">Caso studio recente · Aprile 2024</p>
+              <h3 class="case-study-box__title" data-i18n="research.caseHeading">Il restauro di «Crown Jewels» (1981) di Tony Cragg</h3>
+              <p class="case-study-box__body" data-i18n="research.caseBody"></p>
+              <p class="case-study-box__contact" data-i18n="research.caseContact"></p>
+            </article>
+          </div>
+
+          <div class="protocol-col">
+            <h3 class="protocol-col__title" data-i18n="research.protocolTitle">Protocollo di conservazione in 4 fasi</h3>
+            <div class="protocol-list" id="protocol-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. LA FONDAZIONE, SEDI (NAPOLI & TORINO), GOVERNANCE & RETE SCIENTIFICA -->
+    <section class="section section--subtle section--bordered" id="fondazione">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="foundation.title">La Fondazione e gli Spazi</h2>
+          <p class="section-subtitle" data-i18n="foundation.subtitle">
+            Nata a Napoli nel 2008 come hub per la creatività sostenibile, Fondazione Plart unisce conservazione museale, governance scientifica, rete internazionale e due sedi tra Napoli e Torino.
+          </p>
+        </header>
+
+        <div class="filter-bar" id="foundation-tabs" role="tablist" aria-label="Sezioni della Fondazione"></div>
+        <div id="foundation-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 9. SIGNATURE DIAGONAL NEWSLETTER BAND -->
+    <section class="newsletter-band" id="newsletter">
+      <div class="container newsletter-grid">
+        <div class="newsletter-copy">
+          <h2 data-i18n="newsletter.title">Resta aggiornato sul programma Plart</h2>
+          <p data-i18n="newsletter.desc">Mostre temporanee, restauri aperti, workshop e conferenze sul design contemporaneo tra Napoli e Torino.</p>
+        </div>
+
+        <form class="newsletter-form" id="newsletter-form" novalidate>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="nl-email" data-i18n="newsletter.emailLabel">Indirizzo email</label>
+              <input class="field-control" type="email" id="nl-email" name="email" autocomplete="email" required placeholder="nome@esempio.it">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="nl-name" data-i18n="newsletter.nameLabel">Nome e cognome</label>
+              <input class="field-control" type="text" id="nl-name" name="name" autocomplete="name" placeholder="Maria Rossi">
+            </div>
+          </div>
+          <label class="checkbox-label">
+            <input type="checkbox" id="nl-privacy" name="privacy" required>
+            <span data-i18n="newsletter.privacyLabel">Ho letto l'informativa privacy e acconsento a ricevere comunicazioni culturali da Fondazione Plart.</span>
+          </label>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn--primary" data-i18n="newsletter.submit">Iscriviti alla newsletter</button>
+            <div class="form-feedback" id="nl-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       INSTITUTIONAL FOOTER (Sede Napoli + Sede Torino + Plart Vision + Contatti)
+       ====================================================================== -->
+  <footer class="site-footer" data-surface="dark">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <img class="brand-logo brand-logo--invert" src="assets/images/logo-official.png" alt="Fondazione Plart">
+          <h3 class="is-lime" data-i18n="footer.museoTitle">Sede di Napoli — Museo Plart</h3>
+          <p>Via Giuseppe Martucci 48<br>80121 Napoli (Chiaia)</p>
+          <p class="mono" style="margin-top:0.45rem;">+39 081 195 65 703 · 081 19565726</p>
+          <div class="footer-socials">
+            <a class="social-link" href="https://www.instagram.com/fondazioneplart" target="_blank" rel="noopener noreferrer" aria-label="Instagram Fondazione Plart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a class="social-link" href="https://www.facebook.com/fondazioneplart/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Fondazione Plart">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 9h3V5h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg>
+            </a>
+            <a class="social-link" href="mailto:info@plart.it" aria-label="Email info@plart.it">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="is-orange" data-i18n="footer.torinoTitle">Sede di Torino — Plartwo</h3>
+          <p data-i18n="footer.torinoDesc">Via Francesco Cigna 112, 10155 Torino (Barriera di Milano) · Polo culturale di 3.000 mq e laboratorio di rigenerazione urbana.</p>
+          <h3 class="is-lime" style="margin-top:1.35rem;" data-i18n="footer.visionTitle">Plart Vision</h3>
+          <p data-i18n="footer.visionDesc">Galleria multimediale permanente su «Il secolo della plastica» · Via G. Martucci 48 (interno museo, Napoli).</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.contactsTitle">Contatti e Uffici</h3>
+          <ul class="footer-list" id="footer-staff-list"></ul>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer.legalTitle">Informazioni</h3>
+          <ul class="footer-list">
+            <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="press" data-i18n="footer.pressArea">Area stampa &amp; Press kit</button></li>
+            <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="regulation" data-i18n="footer.regulation">Regolamento di visita</button></li>
+            <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="privacy" data-i18n="footer.privacy">Privacy e Cookie Policy</button></li>
+            <li style="margin-top:0.6rem;"><a href="proposta-restyling.html" style="color:var(--plart-lime);font-weight:700;" data-i18n="footer.auditDossier">Dossier Audit &amp; Proposta Restyling</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.rights">© 2026 Fondazione Plart · Tutti i diritti riservati</span>
+        <span>Museo di Interesse Regionale · Giacimenti del Design Italiano · Luoghi del Contemporaneo (MiC)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       ACCESSIBLE NATIVE <dialog> MODALS
+       ====================================================================== -->
+  <dialog class="plart-dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <span class="dialog-header__title" id="detail-dialog-title">Scheda</span>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body" id="detail-dialog-body"></div>
+    </div>
+  </dialog>
+
+  <dialog class="plart-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <span class="dialog-header__title" id="search-dialog-title" data-i18n="nav.searchLabel">Cerca nel museo</span>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <label class="sr-only" for="global-search-input">Cerca</label>
+        <input type="search" id="global-search-input" class="field-control" autocomplete="off" placeholder="Cerca opere, polimeri, mostre, sedi (Napoli/Torino) o informazioni di visita...">
+        <div class="search-results" id="search-results" role="region" aria-live="polite"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="plart-dialog" id="inquiry-dialog" aria-labelledby="inquiry-dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header">
+        <span class="dialog-header__title" id="inquiry-dialog-title">Richiesta</span>
+        <button type="button" class="icon-btn" data-close-dialog aria-label="Chiudi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="dialog-body">
+        <form class="calc-form" id="inquiry-form" novalidate>
+          <input type="hidden" id="inquiry-type" name="type" value="booking">
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="inq-name">Nome e cognome / Ente *</label>
+              <input class="field-control" type="text" id="inq-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inq-email">Email *</label>
+              <input class="field-control" type="email" id="inq-email" name="email" required autocomplete="email">
+            </div>
+          </div>
+          <div class="field-row-2">
+            <div class="field-group">
+              <label class="field-label" for="inq-date">Data indicativa</label>
+              <input class="field-control" type="date" id="inq-date" name="date">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="inq-guests">Partecipanti stimati</label>
+              <input class="field-control tabular" type="number" id="inq-guests" name="guests" min="1" max="150" value="20" inputmode="numeric">
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="inq-notes">Dettagli richiesta (scuola, laboratorio, conferenza, sede Napoli/Torino) *</label>
+            <textarea class="field-control" id="inq-notes" name="notes" rows="4" required></textarea>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+            <button type="submit" class="btn btn--primary" data-i18n="forms.send">Invia richiesta</button>
+            <div class="form-feedback" id="inq-feedback" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
