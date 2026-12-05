@@ -1,9 +1,9 @@
 /* ==========================================================================
-   FONDAZIONE PLART — INTERACTIVE APPLICATION ENGINE (v2)
-   - Millimeter-accurate header-compensated smooth scrolling & tab-aware nav
-   - Expanding Panoramic Exhibition Gallery + Fluid Horizontal Visual Strip
-   - 12-work uniform Collection Grid + 4-photo Didattica + Napoli & Torino Venues
-   - Rete Scientifica inside La Fondazione · 100% file:// & http:// compatible
+   FONDAZIONE PLART — INTERACTIVE APPLICATION ENGINE (Final Edition)
+   - Native browser scrolling (exact scrollbar sync) & flush anchor jumps
+   - Integrated Plart Vision inside Programma + interactive 3-chapter sheet
+   - Enriched 12-work Collection Grid + Didattica + Ricerca + Fondazione
+   - Search dialog with Back-to-search history & FAQ closed by default
    ========================================================================== */
 
 (function () {
@@ -12,18 +12,18 @@
   const PLART_DATA = window.PLART_DATA;
   if (!PLART_DATA) return;
 
-  let lenisInstance = null;
-
   const state = {
     lang: "it",
     programFilter: "all",
     activePanoId: PLART_DATA.exhibitions[0].id,
+    showAllArchiveMobile: false,
     worksFilter: "all",
-    activePolymer: PLART_DATA.polymers[0].id,
     activeVisionChapter: PLART_DATA.visionChapters[0].id,
     activeEduTab: "scuole",
     activeFoundationTab: "spazi",
-    openFaq: 0
+    openFaq: -1,
+    lastSearchQuery: "",
+    openedFromSearch: false
   };
 
   const t = (path) => {
@@ -50,33 +50,34 @@
   };
 
   /* ==========================================================================
-     PRECISION HEADER-COMPENSATED SMOOTH SCROLL (Fixes Off-Center Anchor Jumps!)
+     1. FLUSH HEADER-COMPENSATED ANCHOR SCROLL (100% Native Browser Scroll)
      ========================================================================== */
-  function scrollToAnchor(selector, foundationTab) {
+  function scrollToAnchor(selector, foundationTab, panoId) {
     if (foundationTab) {
       state.activeFoundationTab = foundationTab;
       renderFoundation();
     }
+    if (panoId) {
+      state.programFilter = "all";
+      state.activePanoId = panoId;
+      renderProgram();
+    }
+
     const target = selector === "#top" ? document.body : document.querySelector(selector);
     if (!target) return;
 
     const header = document.getElementById("site-header");
-    const headerH = header ? header.getBoundingClientRect().height : 108;
-    const extraOffset = selector === "#top" ? 0 : 18;
+    const headerH = header ? Math.ceil(header.getBoundingClientRect().height) : 102;
     const topY = selector === "#top"
       ? 0
-      : Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerH - extraOffset);
+      : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - headerH));
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (lenisInstance && !prefersReduced) {
-      lenisInstance.scrollTo(topY, { duration: 0.9 });
-    } else {
-      window.scrollTo({ top: topY, behavior: prefersReduced ? "auto" : "smooth" });
-    }
+    window.scrollTo({ top: topY, behavior: prefersReduced ? "auto" : "smooth" });
   }
 
   /* ==========================================================================
-     1. REAL-TIME NAPLES OPENING HOURS INDICATOR
+     2. REAL-TIME NAPLES OPENING HOURS INDICATOR
      ========================================================================== */
   function updateLiveMuseumStatus() {
     const dot = document.getElementById("live-status-dot");
@@ -127,25 +128,22 @@
   }
 
   /* ==========================================================================
-     2. NAVIGATION DROPDOWNS & OPAQUE MOBILE DRAWER
+     3. NAVIGATION DROPDOWN & OPAQUE MOBILE DRAWER
      ========================================================================== */
   function renderDropdowns() {
-    const fill = (elId, items) => {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      el.innerHTML = items
-        .map(
-          (item) => `
-        <a class="nav-dropdown__link" href="${item.href}" ${item.tab ? `data-jump-tab="${item.tab}"` : ""}>
-          <span class="nav-dropdown__title">${item.label}</span>
-          <span class="nav-dropdown__desc">${item.desc}</span>
-        </a>`
-        )
-        .join("");
-    };
+    const el = document.getElementById("dd-fondazione");
+    const items = t("nav.foundationSub");
+    if (!el || !Array.isArray(items)) return;
 
-    fill("dd-fondazione", t("nav.foundationSub"));
-    fill("dd-collezione", t("nav.collectionSub"));
+    el.innerHTML = items
+      .map(
+        (item) => `
+      <a class="nav-dropdown__link" href="${item.href}" ${item.tab ? `data-jump-tab="${item.tab}"` : ""}>
+        <span class="nav-dropdown__title">${item.label}</span>
+        <span class="nav-dropdown__desc">${item.desc}</span>
+      </a>`
+      )
+      .join("");
   }
 
   function initHeaderInteractions() {
@@ -179,7 +177,6 @@
       if (!e.target.closest("[data-dropdown]")) closeAllDropdowns();
     });
 
-    // Unified anchor handler for millimeter-accurate centering + tab switching
     document.addEventListener("click", (e) => {
       const anchor = e.target.closest('a[href^="#"]');
       if (!anchor) return;
@@ -189,7 +186,8 @@
       closeAllDropdowns();
       closeMobileDrawer();
       const tab = anchor.dataset.jumpTab || null;
-      scrollToAnchor(href, tab);
+      const pano = anchor.dataset.jumpPano || null;
+      scrollToAnchor(href, tab, pano);
     });
 
     document.addEventListener("keydown", (e) => {
@@ -211,7 +209,6 @@
       { passive: true }
     );
 
-    // Mobile Drawer
     const drawer = document.getElementById("mobile-drawer");
     const openBtn = document.getElementById("open-mobile-menu");
     const closeBtn = document.getElementById("close-mobile-menu");
@@ -239,7 +236,7 @@
   }
 
   /* ==========================================================================
-     3. HERO HIGHLIGHTS STRIP
+     4. HERO HIGHLIGHTS STRIP
      ========================================================================== */
   function renderHeroStrip() {
     const strip = document.getElementById("hero-strip");
@@ -247,7 +244,7 @@
     strip.innerHTML = t("hero.highlights")
       .map(
         (item) => `
-      <a class="hero-rail-item" href="${item.href}">
+      <a class="hero-rail-item" href="${item.href}" ${item.panoId ? `data-jump-pano="${item.panoId}"` : ""}>
         <span class="hero-rail-item__meta">${item.tag}</span>
         <span class="hero-rail-item__title">${item.title}</span>
         <span class="hero-rail-item__desc">${item.detail}</span>
@@ -257,12 +254,13 @@
   }
 
   /* ==========================================================================
-     4. PROGRAMMA & MOSTRE — EXPANDING PANORAMIC GALLERY + ARCHIVE LIST
+     5. PROGRAMMA & MOSTRE (Includes Plart Vision + Compact Mobile Archive Toggle)
      ========================================================================== */
   function renderProgram() {
     const filterWrap = document.getElementById("program-filters");
     const panoWrap = document.getElementById("program-panoramic");
     const listWrap = document.getElementById("program-list");
+    const toggleWrap = document.getElementById("program-archive-toggle-wrap");
     if (!filterWrap || !panoWrap || !listWrap) return;
 
     const filters = t("program.filters");
@@ -313,7 +311,6 @@
       })
       .join("");
 
-    // Bind smooth hover/click/focus expansion on panoramic slices
     panoWrap.querySelectorAll(".pano-slice").forEach((slice) => {
       const activate = () => {
         const id = slice.dataset.panoId;
@@ -335,8 +332,8 @@
     listWrap.style.display = rest.length ? "" : "none";
     listWrap.innerHTML = rest
       .map(
-        (ex) => `
-      <article class="exhibition-row">
+        (ex, idx) => `
+      <article class="exhibition-row ${idx >= 2 && !state.showAllArchiveMobile ? "is-mobile-hidden" : ""}">
         <div class="exhibition-row__thumb">
           <img src="${ex.image}" alt="${loc(ex, "alt")}" loading="lazy">
         </div>
@@ -354,48 +351,21 @@
       </article>`
       )
       .join("");
-  }
 
-  /* ==========================================================================
-     5. PLART VISION INTERACTIVE CHAPTERS (3 Unique Visuals)
-     ========================================================================== */
-  function renderVisionChapters() {
-    const wrap = document.getElementById("vision-chapters");
-    const specBar = document.getElementById("vision-active-spec");
-    const mainImg = document.getElementById("vision-main-img");
-    if (!wrap) return;
-
-    const active = PLART_DATA.visionChapters.find((c) => c.id === state.activeVisionChapter) || PLART_DATA.visionChapters[0];
-    if (specBar) specBar.textContent = loc(active, "spec");
-    if (mainImg && active.image) {
-      mainImg.src = active.image;
-      mainImg.alt = loc(active, "title");
+    if (toggleWrap) {
+      if (rest.length > 2) {
+        toggleWrap.innerHTML = `
+          <button type="button" class="btn btn--outline" data-toggle-archive>
+            ${state.showAllArchiveMobile ? t("program.hideArchive") : `${t("program.showArchive")} (${rest.length})`}
+          </button>`;
+      } else {
+        toggleWrap.innerHTML = "";
+      }
     }
-
-    wrap.innerHTML = PLART_DATA.visionChapters
-      .map((ch) => {
-        const open = ch.id === state.activeVisionChapter;
-        return `
-        <button type="button" class="vision-chapter" aria-expanded="${open}" data-vision-ch="${ch.id}">
-          <span class="vision-chapter__head">
-            <span class="vision-chapter__num">${ch.num}</span>
-            <span class="vision-chapter__title">${loc(ch, "title")}</span>
-          </span>
-          ${
-            open
-              ? `<div class="vision-chapter__body">
-                  <p>${loc(ch, "desc")}</p>
-                  <span class="vision-chapter__spec">${loc(ch, "spec")}</span>
-                </div>`
-              : ""
-          }
-        </button>`;
-      })
-      .join("");
   }
 
   /* ==========================================================================
-     6. COLLEZIONE: RECOGNITIONS, HORIZONTAL VISUAL STRIP, POLYMER ATLAS & 12 WORKS
+     6. COLLEZIONE: RECOGNITIONS & ENRICHED 12-WORK UNIFORM GRID
      ========================================================================== */
   function renderRecognitions() {
     const el = document.getElementById("recognitions-list");
@@ -412,104 +382,6 @@
       </div>`
       )
       .join("");
-  }
-
-  function renderVisualStrip() {
-    const track = document.getElementById("visual-strip-track");
-    if (!track) return;
-    track.innerHTML = PLART_DATA.visualStrip
-      .map(
-        (s) => `
-      <figure class="strip-slide" style="margin:0;">
-        <div class="strip-slide__media ${s.studio ? "strip-slide__media--studio" : ""}">
-          <img src="${s.image}" alt="${loc(s, "title")}" loading="lazy">
-        </div>
-        <figcaption class="strip-slide__body">
-          <span class="strip-slide__year">${s.year}</span>
-          <span class="strip-slide__title">${loc(s, "title")}</span>
-          <p class="strip-slide__caption">${loc(s, "caption")}</p>
-        </figcaption>
-      </figure>`
-      )
-      .join("");
-    updateStripProgress();
-  }
-
-  function updateStripProgress() {
-    const track = document.getElementById("visual-strip-track");
-    const bar = document.getElementById("strip-progress");
-    if (!track || !bar) return;
-    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-    const pct = Math.min(100, Math.max(20, 20 + (track.scrollLeft / maxScroll) * 80));
-    bar.style.width = `${pct}%`;
-  }
-
-  function initVisualStripControls() {
-    const track = document.getElementById("visual-strip-track");
-    const prev = document.getElementById("strip-prev");
-    const next = document.getElementById("strip-next");
-    if (!track) return;
-
-    const step = () => Math.min(450, track.clientWidth * 0.78);
-    prev?.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
-    next?.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
-    track.addEventListener("scroll", updateStripProgress, { passive: true });
-
-    // Smooth pointer drag on desktop
-    let isDown = false;
-    let startX = 0;
-    let startLeft = 0;
-    track.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse") return;
-      isDown = true;
-      startX = e.pageX;
-      startLeft = track.scrollLeft;
-    });
-    window.addEventListener("pointerup", () => {
-      isDown = false;
-    });
-    track.addEventListener("pointermove", (e) => {
-      if (!isDown) return;
-      track.scrollLeft = startLeft - (e.pageX - startX) * 1.15;
-    });
-  }
-
-  function renderPolymerAtlas() {
-    const rail = document.getElementById("polymer-rail");
-    const panel = document.getElementById("polymer-panel");
-    if (!rail || !panel) return;
-
-    rail.innerHTML = PLART_DATA.polymers
-      .map(
-        (poly) => `
-      <button type="button" class="polymer-tab" role="tab" id="tab-${poly.id}" aria-selected="${state.activePolymer === poly.id}" data-polymer="${poly.id}">
-        <span class="polymer-tab__year">${poly.year}</span>
-        <span class="polymer-tab__name">${loc(poly, "name")}</span>
-      </button>`
-      )
-      .join("");
-
-    const cur = PLART_DATA.polymers.find((p) => p.id === state.activePolymer) || PLART_DATA.polymers[0];
-    const lblPieces = state.lang === "it" ? "Manufatti in collezione" : "Artifacts in collection";
-    const lblCons = state.lang === "it" ? "Conservazione in laboratorio" : "Lab conservation note";
-
-    panel.innerHTML = `
-      <div>
-        <span class="polymer-panel__formula">${cur.formula}</span>
-        <h4 class="polymer-panel__title">${loc(cur, "name")} (${cur.year})</h4>
-        <p class="polymer-panel__origin">${loc(cur, "origin")}</p>
-        <p class="polymer-panel__desc">${loc(cur, "desc")}</p>
-      </div>
-      <div class="polymer-specs">
-        <div>
-          <span class="polymer-spec-label">${lblPieces}</span>
-          <span class="polymer-spec-val">${loc(cur, "pieces")}</span>
-        </div>
-        <div>
-          <span class="polymer-spec-label">${lblCons}</span>
-          <span class="polymer-spec-val">${loc(cur, "conservation")}</span>
-        </div>
-      </div>`;
   }
 
   function renderWorks() {
@@ -542,6 +414,7 @@
           <h4 class="work-card__title">${loc(work, "title")}</h4>
           <p class="work-card__author">${work.author}</p>
           <p class="work-card__material">${loc(work, "material")}</p>
+          <p class="work-card__excerpt">${loc(work, "desc")}</p>
           <div class="work-card__action">
             <button type="button" class="btn btn--ghost" data-open-work="${work.id}">
               <span>${t("collection.openWork")}</span>
@@ -555,197 +428,23 @@
   }
 
   /* ==========================================================================
-     7. VISITA: HOURS, CALCULATOR, SEDI NAPOLI & TORINO, DIGITAL GUIDE & FAQ
+     7. CENTRO DI RICERCA — 4-PHASE CONSERVATION PROTOCOL
      ========================================================================== */
-  function renderVisitSection() {
-    const isIt = state.lang === "it";
-
-    const hoursTable = document.getElementById("hours-table");
-    if (hoursTable) {
-      hoursTable.innerHTML = `
-        <tbody>
-          <tr><th>${isIt ? "Martedì – Venerdì" : "Tuesday – Friday"}</th><td>10:30 – 13:30 · 15:00 – 18:00</td></tr>
-          <tr><th>${isIt ? "Sabato" : "Saturday"}</th><td>10:30 – 13:30</td></tr>
-          <tr><th>${isIt ? "Domenica e Lunedì" : "Sunday & Monday"}</th><td>${isIt ? "Chiuso" : "Closed"}</td></tr>
-        </tbody>`;
-    }
-
-    const hoursNote = document.getElementById("hours-note");
-    if (hoursNote) {
-      hoursNote.textContent = isIt
-        ? "Ultimo ingresso consentito 45 minuti prima della chiusura. Prenotazione raccomandata solo per gruppi superiori a 10 persone (Tel. +39 081 195 65 703)."
-        : "Last admission 45 minutes before closing. Advance reservation recommended only for groups of more than 10 visitors (Tel. +39 081 195 65 703).";
-    }
-
-    const tariffSummary = document.getElementById("tariff-summary");
-    if (tariffSummary) {
-      tariffSummary.innerHTML = `
-        <div class="tariff-pill">
-          <span class="tariff-pill__price">€ 8</span>
-          <span class="tariff-pill__label">${isIt ? "Collezione Permanente" : "Permanent Collection"}</span>
+  function renderResearch() {
+    const protoEl = document.getElementById("protocol-list");
+    if (!protoEl) return;
+    protoEl.innerHTML = PLART_DATA.protocolSteps
+      .map(
+        (s) => `
+      <div class="protocol-item">
+        <span class="protocol-item__step">${s.step}</span>
+        <div>
+          <h4 class="protocol-item__title">${loc(s, "title")}</h4>
+          <p class="protocol-item__desc">${loc(s, "desc")}</p>
         </div>
-        <div class="tariff-pill">
-          <span class="tariff-pill__price">€ 8</span>
-          <span class="tariff-pill__label">Plart Vision</span>
-        </div>
-        <div class="tariff-pill tariff-pill--highlight">
-          <span class="tariff-pill__price">€ 10</span>
-          <span class="tariff-pill__label">${isIt ? "Cumulativo completo" : "Full combined ticket"}</span>
-        </div>`;
-    }
-
-    const routeEl = document.getElementById("calc-route");
-    const tierEl = document.getElementById("calc-tier");
-    const convEl = document.getElementById("calc-conv");
-
-    if (routeEl && tierEl && convEl) {
-      const prevRoute = routeEl.value || "combo";
-      const prevTier = tierEl.value || "adult";
-      const prevConv = convEl.value || "none";
-
-      routeEl.innerHTML = `
-        <option value="combo">${isIt ? "Collezione Permanente + Plart Vision (€10)" : "Permanent Collection + Plart Vision (€10)"}</option>
-        <option value="collection">${isIt ? "Solo Collezione Permanente (€8)" : "Permanent Collection only (€8)"}</option>
-        <option value="vision">${isIt ? "Solo Plart Vision (€8)" : "Plart Vision only (€8)"}</option>`;
-      tierEl.innerHTML = `
-        <option value="adult">${isIt ? "Intero" : "Standard Adult"}</option>
-        <option value="student">${isIt ? "Studenti fino a 25 anni (€6)" : "Students up to age 25 (€6)"}</option>
-        <option value="senior">${isIt ? "Over 65 (€8)" : "Seniors 65+ (€8)"}</option>
-        <option value="group">${isIt ? "Gruppi adulti min. 5 (€8/cad.)" : "Adult groups 5+ (€8 each)"}</option>
-        <option value="free">${isIt ? "Gratuito (0–5 anni, docenti, disabilità + accomp.)" : "Free (0–5 yrs, teachers, disability + companion)"}</option>`;
-      convEl.innerHTML = `
-        <option value="none">${isIt ? "Nessuna convenzione" : "No membership discount"}</option>
-        <option value="fai">FAI — Fondo per l'Ambiente Italiano (-40%)</option>
-        <option value="artsupp">Artsupp (-40%)</option>
-        <option value="tci">Touring Club Italiano (-20%)</option>
-        <option value="artecard_free">${isIt ? "Campania Artecard (Codice 01 — Gratuito)" : "Campania Artecard (Code 01 — Free)"}</option>
-        <option value="artecard_50">${isIt ? "Campania Artecard (Codice 03 — -50%)" : "Campania Artecard (Code 03 — -50%)"}</option>`;
-
-      routeEl.value = prevRoute;
-      tierEl.value = prevTier;
-      convEl.value = prevConv;
-      computeTickets();
-    }
-
-    // Both Napoli AND Torino venues with exact transit & Google Maps links!
-    const transitEl = document.getElementById("transit-list");
-    if (transitEl) {
-      transitEl.innerHTML = `
-        <div class="transit-item transit-item--city">
-          <span class="transit-item__city-tag">NAPOLI · ${isIt ? "Sede Museale & Plart Vision" : "Main Museum & Plart Vision"}</span>
-          <div class="transit-item__title">Via Giuseppe Martucci 48, 80121 Napoli (Chiaia)</div>
-          <p class="transit-item__desc">
-            <strong>Metro Linea 2:</strong> ${isIt ? "Piazza Amedeo (4 min a piedi)." : "Piazza Amedeo (4 min walk)."}<br>
-            <strong>Funicolare di Chiaia &amp; Bus:</strong> ${isIt ? "Parco Margherita · Linee ANM 128 e C27." : "Parco Margherita · ANM Lines 128 & C27."}<br>
-            <strong>${isIt ? "Parcheggi:" : "Parking:"}</strong> Garage Martucci (Via Martucci 35), Via Vittoria Colonna 21, Via del Parco Margherita 31, Via San Pasquale 70.
-          </p>
-          <div style="margin-top:0.85rem;">
-            <a class="btn btn--outline" style="min-height:38px;padding:0.5rem 1rem;" href="https://maps.google.com/?q=Via+Giuseppe+Martucci+48+Napoli" target="_blank" rel="noopener noreferrer">
-              <span>${isIt ? "Mappa sede Napoli" : "Naples map"}</span>
-              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15L15 5M7 5H15V13"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <div class="transit-item transit-item--city">
-          <span class="transit-item__city-tag transit-item__city-tag--orange">TORINO · Plartwo</span>
-          <div class="transit-item__title">Via Francesco Cigna 112, 10155 Torino (Barriera di Milano)</div>
-          <p class="transit-item__desc">
-            ${isIt
-              ? "Polo di rigenerazione culturale di 3.000 mq progettato dall'arch. Alex Cepernich, nel distretto contemporaneo adiacente al Museo Ettore Fico e ai Docks Dora."
-              : "3,000 sqm cultural regeneration hub designed by architect Alex Cepernich inside the contemporary district beside Museo Ettore Fico and Docks Dora."}<br>
-            <strong>${isIt ? "Trasporti GTT:" : "GTT Transit:"}</strong> ${isIt ? "Tram 4 · Bus 11, 51, 77 · Stazione Torino Dora / Porta Susa." : "Tram 4 · Bus 11, 51, 77 · Torino Dora / Porta Susa station."}
-          </p>
-          <div style="margin-top:0.85rem;display:flex;gap:0.65rem;flex-wrap:wrap;">
-            <a class="btn btn--outline" style="min-height:38px;padding:0.5rem 1rem;" href="https://maps.google.com/?q=Via+Francesco+Cigna+112+Torino" target="_blank" rel="noopener noreferrer">
-              <span>${isIt ? "Mappa sede Torino" : "Turin map"}</span>
-              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15L15 5M7 5H15V13"/></svg>
-            </a>
-            <a class="btn btn--ghost" href="#fondazione" data-jump-tab="torino">${isIt ? "Scopri Plartwo Torino" : "Explore Plartwo Turin"}</a>
-          </div>
-        </div>`;
-    }
-
-    const guideEl = document.getElementById("digital-guide-stops");
-    if (guideEl) {
-      guideEl.innerHTML = PLART_DATA.digitalGuide
-        .map(
-          (s) => `
-        <div class="guide-stop">
-          <span class="guide-stop__num">${s.stop}</span>
-          <div>
-            <div class="guide-stop__title">${loc(s, "room")}</div>
-            <p class="guide-stop__desc">${loc(s, "desc")}</p>
-          </div>
-          <span class="guide-stop__dur">${s.duration}</span>
-        </div>`
-        )
-        .join("");
-    }
-
-    const faqEl = document.getElementById("faq-list");
-    if (faqEl) {
-      faqEl.innerHTML = PLART_DATA.faqs
-        .map((f, idx) => {
-          const isOpen = state.openFaq === idx;
-          return `
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="${isOpen}" data-faq-idx="${idx}">
-              <span>${loc(f, "q")}</span>
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4V16M4 10H16"/></svg>
-            </button>
-            ${isOpen ? `<div class="faq-answer">${loc(f, "a")}</div>` : ""}
-          </div>`;
-        })
-        .join("");
-    }
-  }
-
-  function computeTickets() {
-    const route = document.getElementById("calc-route")?.value || "combo";
-    const tier = document.getElementById("calc-tier")?.value || "adult";
-    const conv = document.getElementById("calc-conv")?.value || "none";
-    const qtyInput = document.getElementById("calc-qty");
-    const qty = Math.max(1, Math.min(50, Number(qtyInput?.value || 1)));
-
-    let unit = route === "combo" ? 10 : 8;
-    if (tier === "student") unit = 6;
-    if (tier === "senior") unit = 8;
-    if (tier === "group") unit = 8;
-    if (tier === "free") unit = 0;
-
-    let discountLabel = "";
-    if (unit > 0) {
-      if (conv === "fai" || conv === "artsupp") {
-        unit = unit * 0.6;
-        discountLabel = "-40%";
-      } else if (conv === "tci") {
-        unit = unit * 0.8;
-        discountLabel = "-20%";
-      } else if (conv === "artecard_free") {
-        unit = 0;
-        discountLabel = "Artecard 01";
-      } else if (conv === "artecard_50") {
-        unit = unit * 0.5;
-        discountLabel = "Artecard -50%";
-      }
-    }
-
-    const total = unit * qty;
-    const totalEl = document.getElementById("calc-total");
-    const breakEl = document.getElementById("calc-breakdown");
-    if (totalEl) totalEl.textContent = euro(total);
-    if (breakEl) {
-      const perPerson = state.lang === "it" ? "a persona" : "per person";
-      const extra = discountLabel ? ` · ${discountLabel}` : "";
-      const groupWarn =
-        qty > 10
-          ? state.lang === "it"
-            ? " · Prenotazione consigliata (>10)"
-            : " · Reservation advised (>10)"
-          : "";
-      breakEl.textContent = `${qty} × ${euro(unit)} ${perPerson}${extra}${groupWarn}`;
-    }
+      </div>`
+      )
+      .join("");
   }
 
   /* ==========================================================================
@@ -790,27 +489,7 @@
   }
 
   /* ==========================================================================
-     9. CENTRO DI RICERCA — 4-PHASE CONSERVATION PROTOCOL
-     ========================================================================== */
-  function renderResearch() {
-    const protoEl = document.getElementById("protocol-list");
-    if (!protoEl) return;
-    protoEl.innerHTML = PLART_DATA.protocolSteps
-      .map(
-        (s) => `
-      <div class="protocol-item">
-        <span class="protocol-item__step">${s.step}</span>
-        <div>
-          <h4 class="protocol-item__title">${loc(s, "title")}</h4>
-          <p class="protocol-item__desc">${loc(s, "desc")}</p>
-        </div>
-      </div>`
-      )
-      .join("");
-  }
-
-  /* ==========================================================================
-     10. LA FONDAZIONE: NAPOLI, TORINO, CDA, COMITATO & RETE SCIENTIFICA
+     9. LA FONDAZIONE: NAPOLI, TORINO, CDA, COMITATO & RETE SCIENTIFICA
      ========================================================================== */
   function renderFoundation() {
     const tabsEl = document.getElementById("foundation-tabs");
@@ -948,6 +627,199 @@
   }
 
   /* ==========================================================================
+     10. VISITA: HOURS, CALCULATOR, EQUAL-HEIGHT SEDI & DIGITAL GUIDE, FAQ
+     ========================================================================== */
+  function renderVisitSection() {
+    const isIt = state.lang === "it";
+
+    const hoursTable = document.getElementById("hours-table");
+    if (hoursTable) {
+      hoursTable.innerHTML = `
+        <tbody>
+          <tr><th>${isIt ? "Martedì – Venerdì" : "Tuesday – Friday"}</th><td>10:30 – 13:30 · 15:00 – 18:00</td></tr>
+          <tr><th>${isIt ? "Sabato" : "Saturday"}</th><td>10:30 – 13:30</td></tr>
+          <tr><th>${isIt ? "Domenica e Lunedì" : "Sunday & Monday"}</th><td>${isIt ? "Chiuso" : "Closed"}</td></tr>
+        </tbody>`;
+    }
+
+    const hoursNote = document.getElementById("hours-note");
+    if (hoursNote) {
+      hoursNote.textContent = isIt
+        ? "Ultimo ingresso consentito 45 minuti prima della chiusura. Prenotazione raccomandata solo per gruppi superiori a 10 persone (Tel. +39 081 195 65 703)."
+        : "Last admission 45 minutes before closing. Advance reservation recommended only for groups of more than 10 visitors (Tel. +39 081 195 65 703).";
+    }
+
+    const tariffSummary = document.getElementById("tariff-summary");
+    if (tariffSummary) {
+      tariffSummary.innerHTML = `
+        <div class="tariff-pill">
+          <span class="tariff-pill__price">€ 8</span>
+          <span class="tariff-pill__label">${isIt ? "Collezione Permanente" : "Permanent Collection"}</span>
+        </div>
+        <div class="tariff-pill">
+          <span class="tariff-pill__price">€ 8</span>
+          <span class="tariff-pill__label">Plart Vision</span>
+        </div>
+        <div class="tariff-pill tariff-pill--highlight">
+          <span class="tariff-pill__price">€ 10</span>
+          <span class="tariff-pill__label">${isIt ? "Cumulativo completo" : "Full combined ticket"}</span>
+        </div>`;
+    }
+
+    const routeEl = document.getElementById("calc-route");
+    const tierEl = document.getElementById("calc-tier");
+    const convEl = document.getElementById("calc-conv");
+
+    if (routeEl && tierEl && convEl) {
+      const prevRoute = routeEl.value || "combo";
+      const prevTier = tierEl.value || "adult";
+      const prevConv = convEl.value || "none";
+
+      routeEl.innerHTML = `
+        <option value="combo">${isIt ? "Collezione Permanente + Plart Vision (€10)" : "Permanent Collection + Plart Vision (€10)"}</option>
+        <option value="collection">${isIt ? "Solo Collezione Permanente (€8)" : "Permanent Collection only (€8)"}</option>
+        <option value="vision">${isIt ? "Solo Plart Vision (€8)" : "Plart Vision only (€8)"}</option>`;
+      tierEl.innerHTML = `
+        <option value="adult">${isIt ? "Intero" : "Standard Adult"}</option>
+        <option value="student">${isIt ? "Studenti fino a 25 anni (€6)" : "Students up to age 25 (€6)"}</option>
+        <option value="senior">${isIt ? "Over 65 (€8)" : "Seniors 65+ (€8)"}</option>
+        <option value="group">${isIt ? "Gruppi adulti min. 5 (€8/cad.)" : "Adult groups 5+ (€8 each)"}</option>
+        <option value="free">${isIt ? "Gratuito (0–5 anni, docenti, disabilità + accomp.)" : "Free (0–5 yrs, teachers, disability + companion)"}</option>`;
+      convEl.innerHTML = `
+        <option value="none">${isIt ? "Nessuna convenzione" : "No membership discount"}</option>
+        <option value="fai">FAI — Fondo per l'Ambiente Italiano (-40%)</option>
+        <option value="artsupp">Artsupp (-40%)</option>
+        <option value="tci">Touring Club Italiano (-20%)</option>
+        <option value="artecard_free">${isIt ? "Campania Artecard (Codice 01 — Gratuito)" : "Campania Artecard (Code 01 — Free)"}</option>
+        <option value="artecard_50">${isIt ? "Campania Artecard (Codice 03 — -50%)" : "Campania Artecard (Code 03 — -50%)"}</option>`;
+
+      routeEl.value = prevRoute;
+      tierEl.value = prevTier;
+      convEl.value = prevConv;
+      computeTickets();
+    }
+
+    const transitEl = document.getElementById("transit-list");
+    if (transitEl) {
+      transitEl.innerHTML = `
+        <div class="transit-item transit-item--city">
+          <span class="transit-item__city-tag">NAPOLI · ${isIt ? "Sede Museale & Plart Vision" : "Main Museum & Plart Vision"}</span>
+          <div class="transit-item__title">Via Giuseppe Martucci 48, 80121 Napoli (Chiaia)</div>
+          <p class="transit-item__desc">
+            <strong>Metro Linea 2:</strong> ${isIt ? "Piazza Amedeo (4 min a piedi)." : "Piazza Amedeo (4 min walk)."}<br>
+            <strong>Funicolare di Chiaia &amp; Bus:</strong> ${isIt ? "Parco Margherita · Linee ANM 128 e C27." : "Parco Margherita · ANM Lines 128 & C27."}<br>
+            <strong>${isIt ? "Parcheggi:" : "Parking:"}</strong> Garage Martucci (Via Martucci 35), Via Vittoria Colonna 21.
+          </p>
+          <div style="margin-top:0.75rem;">
+            <a class="btn btn--outline" style="min-height:38px;padding:0.45rem 0.95rem;" href="https://maps.google.com/?q=Via+Giuseppe+Martucci+48+Napoli" target="_blank" rel="noopener noreferrer">
+              <span>${isIt ? "Mappa sede Napoli" : "Naples map"}</span>
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15L15 5M7 5H15V13"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="transit-item transit-item--city">
+          <span class="transit-item__city-tag transit-item__city-tag--orange">TORINO · Plartwo</span>
+          <div class="transit-item__title">Via Francesco Cigna 112, 10155 Torino (Barriera di Milano)</div>
+          <p class="transit-item__desc">
+            ${isIt
+              ? "Polo di rigenerazione culturale di 3.000 mq progettato dall'arch. Alex Cepernich accanto al Museo Ettore Fico e ai Docks Dora."
+              : "3,000 sqm cultural regeneration hub designed by architect Alex Cepernich beside Museo Ettore Fico and Docks Dora."}<br>
+            <strong>${isIt ? "Trasporti GTT:" : "GTT Transit:"}</strong> ${isIt ? "Tram 4 · Bus 11, 51, 77 · Torino Dora / Porta Susa." : "Tram 4 · Bus 11, 51, 77 · Torino Dora / Porta Susa."}
+          </p>
+          <div style="margin-top:0.75rem;display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center;">
+            <a class="btn btn--outline" style="min-height:38px;padding:0.45rem 0.95rem;" href="https://maps.google.com/?q=Via+Francesco+Cigna+112+Torino" target="_blank" rel="noopener noreferrer">
+              <span>${isIt ? "Mappa sede Torino" : "Turin map"}</span>
+              <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15L15 5M7 5H15V13"/></svg>
+            </a>
+            <a class="btn btn--ghost" href="#fondazione" data-jump-tab="torino">${isIt ? "Scopri Plartwo Torino" : "Explore Plartwo Turin"}</a>
+          </div>
+        </div>`;
+    }
+
+    const guideEl = document.getElementById("digital-guide-stops");
+    if (guideEl) {
+      guideEl.innerHTML = PLART_DATA.digitalGuide
+        .map(
+          (s) => `
+        <div class="guide-stop">
+          <span class="guide-stop__num">${s.stop}</span>
+          <div>
+            <div class="guide-stop__title">${loc(s, "room")}</div>
+            <p class="guide-stop__desc">${loc(s, "desc")}</p>
+          </div>
+          <span class="guide-stop__dur">${s.duration}</span>
+        </div>`
+        )
+        .join("");
+    }
+
+    const faqEl = document.getElementById("faq-list");
+    if (faqEl) {
+      faqEl.innerHTML = PLART_DATA.faqs
+        .map((f, idx) => {
+          const isOpen = state.openFaq === idx;
+          return `
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="${isOpen}" data-faq-idx="${idx}">
+              <span>${loc(f, "q")}</span>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4V16M4 10H16"/></svg>
+            </button>
+            ${isOpen ? `<div class="faq-answer">${loc(f, "a")}</div>` : ""}
+          </div>`;
+        })
+        .join("");
+    }
+  }
+
+  function computeTickets() {
+    const route = document.getElementById("calc-route")?.value || "combo";
+    const tier = document.getElementById("calc-tier")?.value || "adult";
+    const conv = document.getElementById("calc-conv")?.value || "none";
+    const qtyInput = document.getElementById("calc-qty");
+    const qty = Math.max(1, Math.min(50, Number(qtyInput?.value || 1)));
+
+    let unit = route === "combo" ? 10 : 8;
+    if (tier === "student") unit = 6;
+    if (tier === "senior") unit = 8;
+    if (tier === "group") unit = 8;
+    if (tier === "free") unit = 0;
+
+    let discountLabel = "";
+    if (unit > 0) {
+      if (conv === "fai" || conv === "artsupp") {
+        unit = unit * 0.6;
+        discountLabel = "-40%";
+      } else if (conv === "tci") {
+        unit = unit * 0.8;
+        discountLabel = "-20%";
+      } else if (conv === "artecard_free") {
+        unit = 0;
+        discountLabel = "Artecard 01";
+      } else if (conv === "artecard_50") {
+        unit = unit * 0.5;
+        discountLabel = "Artecard -50%";
+      }
+    }
+
+    const total = unit * qty;
+    const totalEl = document.getElementById("calc-total");
+    const breakEl = document.getElementById("calc-breakdown");
+    if (totalEl) totalEl.textContent = euro(total);
+    if (breakEl) {
+      const perPerson = state.lang === "it" ? "a persona" : "per person";
+      const extra = discountLabel ? ` · ${discountLabel}` : "";
+      const groupWarn =
+        qty > 10
+          ? state.lang === "it"
+            ? " · Prenotazione consigliata (>10)"
+            : " · Reservation advised (>10)"
+          : "";
+      breakEl.textContent = `${qty} × ${euro(unit)} ${perPerson}${extra}${groupWarn}`;
+    }
+  }
+
+  /* ==========================================================================
      11. FOOTER STAFF CONTACTS
      ========================================================================== */
   function renderFooterStaff() {
@@ -965,42 +837,94 @@
   }
 
   /* ==========================================================================
-     12. ACCESSIBLE <dialog> MODALS (Exhibitions, Artworks, Press/Legal, Search)
+     12. ACCESSIBLE <dialog> MODALS + BACK TO SEARCH NAVIGATION
      ========================================================================== */
-  function openExhibitionModal(id) {
+  function setDetailBackButton(visible) {
+    state.openedFromSearch = visible;
+    const backBtn = document.getElementById("detail-back-search");
+    if (backBtn) backBtn.hidden = !visible;
+  }
+
+  function renderVisionModalContent(ex) {
+    const ch =
+      PLART_DATA.visionChapters.find((c) => c.id === state.activeVisionChapter) ||
+      PLART_DATA.visionChapters[0];
+    const ctaText = state.lang === "it" ? "Biglietto cumulativo €10 → Visita" : "Combined ticket €10 → Visit";
+
+    return `
+      <div class="vision-modal-panel">
+        <div class="vision-modal-tabs" role="tablist" aria-label="Plart Vision">
+          ${PLART_DATA.visionChapters
+            .map(
+              (c) => `
+            <button type="button" class="vision-modal-tab" role="tab" aria-selected="${c.id === ch.id}" data-modal-vision-ch="${c.id}">
+              ${c.num} · ${loc(c, "title")}
+            </button>`
+            )
+            .join("")}
+        </div>
+        <div class="detail-modal-grid">
+          <div class="detail-modal-img">
+            <img src="${ch.image}" alt="${loc(ch, "title")}">
+          </div>
+          <div>
+            <span class="mono" style="font-size:var(--text-xs);color:var(--plart-orange-ink);">${loc(ch, "spec")}</span>
+            <h3 style="font-size:var(--text-h3);font-weight:800;margin:0.35rem 0 0.75rem;">${loc(ch, "title")}</h3>
+            <p style="color:var(--ink-secondary);line-height:1.6;">${loc(ch, "desc")}</p>
+            <dl class="detail-meta-list">
+              <div><dt>${t("program.venueLabel")}</dt><dd>${ex.venue}</dd></div>
+              <div><dt>${t("program.partnersLabel")}</dt><dd>${ex.partners}</dd></div>
+            </dl>
+            <div style="margin-top:1rem;">
+              <button type="button" class="btn btn--lime" data-vision-go-visit>${ctaText}</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function openExhibitionModal(id, fromSearch) {
     const ex = PLART_DATA.exhibitions.find((e) => e.id === id);
     const dlg = document.getElementById("detail-dialog");
     const titleEl = document.getElementById("detail-dialog-title");
     const bodyEl = document.getElementById("detail-dialog-body");
     if (!ex || !dlg || !bodyEl) return;
 
+    setDetailBackButton(Boolean(fromSearch));
     titleEl.textContent = loc(ex, "status");
-    bodyEl.innerHTML = `
-      <div class="detail-modal-grid">
-        <div class="detail-modal-img">
-          <img src="${ex.image}" alt="${loc(ex, "alt")}">
-        </div>
-        <div>
-          <span class="mono" style="font-size:var(--text-xs);color:var(--plart-orange-ink);">${loc(ex, "date")}</span>
-          <h3 style="font-size:var(--text-h3);font-weight:800;margin:0.35rem 0 0.85rem;">${loc(ex, "title")}</h3>
-          <p style="color:var(--ink-secondary);line-height:1.6;">${loc(ex, "summary")}</p>
-          <dl class="detail-meta-list">
-            <div><dt>${t("program.curatorLabel")}</dt><dd>${ex.curator}</dd></div>
-            <div><dt>${t("program.venueLabel")}</dt><dd>${ex.venue}</dd></div>
-            <div><dt>${t("program.partnersLabel")}</dt><dd>${ex.partners}</dd></div>
-          </dl>
-        </div>
-      </div>`;
-    dlg.showModal();
+
+    if (ex.isVision) {
+      bodyEl.innerHTML = renderVisionModalContent(ex);
+    } else {
+      bodyEl.innerHTML = `
+        <div class="detail-modal-grid">
+          <div class="detail-modal-img">
+            <img src="${ex.image}" alt="${loc(ex, "alt")}">
+          </div>
+          <div>
+            <span class="mono" style="font-size:var(--text-xs);color:var(--plart-orange-ink);">${loc(ex, "date")}</span>
+            <h3 style="font-size:var(--text-h3);font-weight:800;margin:0.35rem 0 0.85rem;">${loc(ex, "title")}</h3>
+            <p style="color:var(--ink-secondary);line-height:1.6;">${loc(ex, "summary")}</p>
+            <dl class="detail-meta-list">
+              <div><dt>${t("program.curatorLabel")}</dt><dd>${ex.curator}</dd></div>
+              <div><dt>${t("program.venueLabel")}</dt><dd>${ex.venue}</dd></div>
+              <div><dt>${t("program.partnersLabel")}</dt><dd>${ex.partners}</dd></div>
+            </dl>
+          </div>
+        </div>`;
+    }
+
+    if (!dlg.open) dlg.showModal();
   }
 
-  function openWorkModal(id) {
+  function openWorkModal(id, fromSearch) {
     const work = PLART_DATA.artworks.find((w) => w.id === id);
     const dlg = document.getElementById("detail-dialog");
     const titleEl = document.getElementById("detail-dialog-title");
     const bodyEl = document.getElementById("detail-dialog-body");
     if (!work || !dlg || !bodyEl) return;
 
+    setDetailBackButton(Boolean(fromSearch));
     const isIt = state.lang === "it";
     titleEl.textContent = `${work.inv} · ${loc(work, "room")}`;
     bodyEl.innerHTML = `
@@ -1020,7 +944,7 @@
           </dl>
         </div>
       </div>`;
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
   }
 
   function openInfoModal(kind) {
@@ -1029,6 +953,7 @@
     const bodyEl = document.getElementById("detail-dialog-body");
     if (!dlg || !bodyEl) return;
 
+    setDetailBackButton(false);
     const isIt = state.lang === "it";
     if (kind === "press") {
       titleEl.textContent = isIt ? "Area Stampa & Press Kit" : "Press Area & Media Kit";
@@ -1057,20 +982,20 @@
       bodyEl.innerHTML = `
         <p style="color:var(--ink-secondary);line-height:1.62;">${
           isIt
-            ? "Fondazione Plart (Via Giuseppe Martucci 48, 80121 Napoli · Via Francesco Cigna 112, 10155 Torino — info@plart.it) tratta i dati personali nel rispetto del Regolamento UE 2016/679 (GDPR). Questa proposta non utilizza cookie di profilazione né tracciamento pubblicitario di terze parti."
-            : "Fondazione Plart (Via Giuseppe Martucci 48, 80121 Naples · Via Francesco Cigna 112, 10155 Turin — info@plart.it) processes personal data in accordance with EU Regulation 2016/679 (GDPR). This showcase uses no advertising trackers or third-party profiling cookies."
+            ? "Fondazione Plart (Via Giuseppe Martucci 48, 80121 Napoli · Via Francesco Cigna 112, 10155 Torino — info@plart.it) tratta i dati personali nel rispetto del Regolamento UE 2016/679 (GDPR). Questo sito non utilizza cookie di profilazione né tracciamento pubblicitario di terze parti."
+            : "Fondazione Plart (Via Giuseppe Martucci 48, 80121 Naples · Via Francesco Cigna 112, 10155 Turin — info@plart.it) processes personal data in accordance with EU Regulation 2016/679 (GDPR). This website uses no advertising trackers or third-party profiling cookies."
         }</p>`;
     }
     dlg.showModal();
   }
 
-  function openSearchDialog() {
+  function openSearchDialog(restoreQuery) {
     const dlg = document.getElementById("search-dialog");
     const input = document.getElementById("global-search-input");
     if (!dlg || !input) return;
     input.placeholder = t("search.placeholder");
-    input.value = "";
-    renderSearchResults("");
+    input.value = typeof restoreQuery === "string" ? restoreQuery : "";
+    renderSearchResults(input.value);
     dlg.showModal();
     input.focus();
   }
@@ -1090,9 +1015,9 @@
       const hay = `${ex.titleIt} ${ex.titleEn} ${ex.curator} ${ex.summaryIt} ${ex.summaryEn} ${ex.year}`.toLowerCase();
       if (hay.includes(q)) {
         hits.push({
-          type: state.lang === "it" ? "Programma" : "Program",
+          type: ex.isVision ? "Plart Vision" : state.lang === "it" ? "Programma" : "Program",
           title: loc(ex, "title"),
-          action: () => openExhibitionModal(ex.id)
+          action: () => openExhibitionModal(ex.id, true)
         });
       }
     });
@@ -1103,22 +1028,7 @@
         hits.push({
           type: state.lang === "it" ? "Collezione" : "Collection",
           title: `${loc(w, "title")} — ${w.author}`,
-          action: () => openWorkModal(w.id)
-        });
-      }
-    });
-
-    PLART_DATA.polymers.forEach((p) => {
-      const hay = `${p.nameIt} ${p.nameEn} ${p.formula} ${p.descIt} ${p.descEn} ${p.piecesIt}`.toLowerCase();
-      if (hay.includes(q)) {
-        hits.push({
-          type: state.lang === "it" ? "Polimero" : "Polymer",
-          title: `${loc(p, "name")} (${p.year})`,
-          action: () => {
-            state.activePolymer = p.id;
-            renderPolymerAtlas();
-            scrollToAnchor("#atlante");
-          }
+          action: () => openWorkModal(w.id, true)
         });
       }
     });
@@ -1131,16 +1041,24 @@
       });
     }
 
+    if ("napoli martucci chiaia orari biglietti".includes(q) || q.includes("napoli") || q.includes("orari") || q.includes("bigliett")) {
+      hits.push({
+        type: state.lang === "it" ? "Visita" : "Visit",
+        title: state.lang === "it" ? "Sede di Napoli, Orari e Biglietti (Via G. Martucci 48)" : "Naples Venue, Hours & Tickets (Via G. Martucci 48)",
+        action: () => scrollToAnchor("#visita")
+      });
+    }
+
     PLART_DATA.faqs.forEach((f, idx) => {
       const hay = `${f.qIt} ${f.qEn} ${f.aIt} ${f.aEn}`.toLowerCase();
       if (hay.includes(q)) {
         hits.push({
-          type: "FAQ / Visita",
+          type: "FAQ",
           title: loc(f, "q"),
           action: () => {
             state.openFaq = idx;
             renderVisitSection();
-            scrollToAnchor("#visita");
+            scrollToAnchor("#faq");
           }
         });
       }
@@ -1165,6 +1083,7 @@
     container.querySelectorAll("[data-search-hit]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = Number(btn.dataset.searchHit);
+        state.lastSearchQuery = document.getElementById("global-search-input")?.value || "";
         document.getElementById("search-dialog")?.close();
         hits[idx]?.action();
       });
@@ -1213,15 +1132,12 @@
     renderDropdowns();
     renderHeroStrip();
     renderProgram();
-    renderVisionChapters();
     renderRecognitions();
-    renderVisualStrip();
-    renderPolymerAtlas();
     renderWorks();
-    renderVisitSection();
-    renderEducation();
     renderResearch();
+    renderEducation();
     renderFoundation();
+    renderVisitSection();
     renderFooterStaff();
   }
 
@@ -1243,6 +1159,13 @@
       const progBtn = e.target.closest("[data-program-filter]");
       if (progBtn) {
         state.programFilter = progBtn.dataset.programFilter;
+        state.showAllArchiveMobile = false;
+        renderProgram();
+        return;
+      }
+
+      if (e.target.closest("[data-toggle-archive]")) {
+        state.showAllArchiveMobile = !state.showAllArchiveMobile;
         renderProgram();
         return;
       }
@@ -1254,29 +1177,30 @@
         return;
       }
 
-      const polyBtn = e.target.closest("[data-polymer]");
-      if (polyBtn) {
-        state.activePolymer = polyBtn.dataset.polymer;
-        renderPolymerAtlas();
+      const exBtn = e.target.closest("[data-open-exhibition]");
+      if (exBtn) {
+        openExhibitionModal(exBtn.dataset.openExhibition, false);
         return;
       }
 
-      const exBtn = e.target.closest("[data-open-exhibition]");
-      if (exBtn) {
-        openExhibitionModal(exBtn.dataset.openExhibition);
+      const modalVisTab = e.target.closest("[data-modal-vision-ch]");
+      if (modalVisTab) {
+        state.activeVisionChapter = modalVisTab.dataset.modalVisionCh;
+        const bodyEl = document.getElementById("detail-dialog-body");
+        const ex = PLART_DATA.exhibitions.find((item) => item.isVision);
+        if (bodyEl && ex) bodyEl.innerHTML = renderVisionModalContent(ex);
+        return;
+      }
+
+      if (e.target.closest("[data-vision-go-visit]")) {
+        document.getElementById("detail-dialog")?.close();
+        scrollToAnchor("#visita");
         return;
       }
 
       const wkBtn = e.target.closest("[data-open-work]");
       if (wkBtn) {
-        openWorkModal(wkBtn.dataset.openWork);
-        return;
-      }
-
-      const visBtn = e.target.closest("[data-vision-ch]");
-      if (visBtn) {
-        state.activeVisionChapter = visBtn.dataset.visionCh;
-        renderVisionChapters();
+        openWorkModal(wkBtn.dataset.openWork, false);
         return;
       }
 
@@ -1321,13 +1245,24 @@
       }
     });
 
+    const detailDlg = document.getElementById("detail-dialog");
+    detailDlg?.addEventListener("close", () => {
+      setDetailBackButton(false);
+    });
+
+    document.getElementById("detail-back-search")?.addEventListener("click", () => {
+      const savedQuery = state.lastSearchQuery;
+      detailDlg?.close();
+      openSearchDialog(savedQuery);
+    });
+
     document.querySelectorAll("dialog.plart-dialog").forEach((dlg) => {
       dlg.addEventListener("click", (e) => {
         if (e.target === dlg) dlg.close();
       });
     });
 
-    document.getElementById("open-search")?.addEventListener("click", openSearchDialog);
+    document.getElementById("open-search")?.addEventListener("click", () => openSearchDialog(""));
     document.getElementById("global-search-input")?.addEventListener("input", (e) => {
       renderSearchResults(e.target.value);
     });
@@ -1389,32 +1324,18 @@
   }
 
   /* ==========================================================================
-     15. ORCHESTRATED MOTION (GSAP + Lenis without overriding custom anchor offset)
+     15. HERO ENTRANCE MOTION (Lightweight GSAP — Zero Scroll Hijacking)
      ========================================================================== */
   function initMotion() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced || typeof window.gsap === "undefined") return;
 
-    const { gsap, ScrollTrigger, Lenis } = window;
-    if (ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-
-    if (typeof Lenis !== "undefined") {
-      lenisInstance = new Lenis({
-        lerp: 0.085,
-        smoothWheel: true,
-        wheelMultiplier: 0.92,
-        anchors: false // Handled precisely by scrollToAnchor() with header height offset!
-      });
-      if (ScrollTrigger) lenisInstance.on("scroll", ScrollTrigger.update);
-      gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
-      gsap.ticker.lagSmoothing(0);
-    }
-
+    const { gsap } = window;
     const heroTl = gsap.timeline({ defaults: { ease: "power4.out" } });
     heroTl
-      .from("[data-hero-prism]", { xPercent: 18, opacity: 0.35, duration: 1.05, stagger: 0.1 }, 0)
-      .from("[data-hero-stagger]", { y: 22, opacity: 0, duration: 0.8, stagger: 0.09, clearProps: "transform,opacity" }, 0.08)
-      .from("[data-hero-media]", { y: 18, scale: 0.985, opacity: 0, duration: 0.95, clearProps: "transform,opacity" }, 0.16);
+      .from("[data-hero-prism]", { xPercent: 18, opacity: 0.35, duration: 0.95, stagger: 0.08 }, 0)
+      .from("[data-hero-stagger]", { y: 18, opacity: 0, duration: 0.72, stagger: 0.08, clearProps: "transform,opacity" }, 0.06)
+      .from("[data-hero-media]", { y: 14, scale: 0.985, opacity: 0, duration: 0.85, clearProps: "transform,opacity" }, 0.14);
   }
 
   /* ==========================================================================
@@ -1423,7 +1344,6 @@
   document.addEventListener("DOMContentLoaded", () => {
     applyTranslations();
     initHeaderInteractions();
-    initVisualStripControls();
     bindEvents();
     window.addEventListener("load", initMotion);
   });

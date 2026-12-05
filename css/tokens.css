@@ -65,10 +65,10 @@
   /* Spacing & Layout Rhythm */
   --container-max: 1380px;
   --gutter: clamp(1.25rem, 3.6vw, 3.25rem);
-  --section-py: clamp(4.5rem, 8.5vw, 8.25rem);
-  --header-utility-h: 36px;
-  --header-main-h: 72px;
-  --header-total-h: 108px;
+  --section-py: clamp(2.25rem, 3.6vw, 3rem);
+  --header-utility-h: 34px;
+  --header-main-h: 68px;
+  --header-total-h: 102px;
 
   /* Elevation & Geometry */
   --radius-none: 0px;
@@ -98,7 +98,7 @@
 
 html {
   font-size: 100%;
-  scroll-padding-top: calc(var(--header-total-h) + 24px);
+  scroll-padding-top: var(--header-total-h);
   -webkit-text-size-adjust: 100%;
   background-color: var(--bg-page);
   color: var(--ink-primary);

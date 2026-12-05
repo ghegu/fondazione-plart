@@ -18,7 +18,7 @@
   <a class="skip-link" href="#main" data-i18n="skipLink">Vai al contenuto principale</a>
 
   <!-- ======================================================================
-       TWO-TIER INSTITUTIONAL HEADER (Reordered to Match Museum Hierarchy)
+       TWO-TIER INSTITUTIONAL HEADER
        ====================================================================== -->
   <header class="site-header" id="site-header">
     <div class="utility-bar" data-surface="dark">
@@ -31,8 +31,6 @@
           <a href="#visita" class="utility-link utility-hide-sm" data-i18n="nav.addressShort">Napoli · Via Martucci 48 | Torino · Via Cigna 112</a>
         </div>
         <div class="utility-bar__right">
-          <button type="button" class="utility-link" style="background:none;border:0;padding:0;font-size:inherit;" data-open-info="press" data-i18n="nav.press">Area stampa</button>
-          <a href="proposta-restyling.html" class="utility-link utility-link--pitch" data-i18n="nav.auditLink">Dossier restyling</a>
           <div class="lang-switch" role="group" aria-label="Language switcher">
             <button type="button" class="lang-switch__btn" data-lang="it" aria-pressed="true">IT</button>
             <button type="button" class="lang-switch__btn" data-lang="en" aria-pressed="false">EN</button>
@@ -50,19 +48,9 @@
         <nav aria-label="Navigazione principale">
           <ul class="nav-list">
             <li class="nav-item"><a class="nav-link" href="#programma" data-i18n="nav.program">Programma</a></li>
-            <li class="nav-item"><a class="nav-link" href="#plart-vision" data-i18n="nav.vision">Plart Vision</a></li>
-
-            <li class="nav-item" data-dropdown>
-              <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-collezione">
-                <span data-i18n="nav.collection">Collezione</span>
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7.5L10 12.5L15 7.5"/></svg>
-              </button>
-              <div class="nav-dropdown" id="dd-collezione" role="region"></div>
-            </li>
-
-            <li class="nav-item"><a class="nav-link" href="#visita" data-i18n="nav.visit">Visita</a></li>
-            <li class="nav-item"><a class="nav-link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
+            <li class="nav-item"><a class="nav-link" href="#collezione" data-i18n="nav.collection">Collezione</a></li>
             <li class="nav-item"><a class="nav-link" href="#ricerca" data-i18n="nav.research">Ricerca</a></li>
+            <li class="nav-item"><a class="nav-link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
 
             <li class="nav-item nav-item--align-right" data-dropdown>
               <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="dd-fondazione">
@@ -71,6 +59,8 @@
               </button>
               <div class="nav-dropdown" id="dd-fondazione" role="region"></div>
             </li>
+
+            <li class="nav-item"><a class="nav-link" href="#visita" data-i18n="nav.visit">Visita</a></li>
           </ul>
         </nav>
 
@@ -104,25 +94,22 @@
     </div>
     <ul class="mobile-drawer__nav">
       <li><a class="mobile-drawer__link" href="#programma" data-i18n="nav.program">Programma</a></li>
-      <li><a class="mobile-drawer__link" href="#plart-vision" data-i18n="nav.vision">Plart Vision</a></li>
       <li><a class="mobile-drawer__link" href="#collezione" data-i18n="nav.collection">Collezione</a></li>
-      <li><a class="mobile-drawer__link" href="#visita" data-i18n="nav.visit">Visita</a></li>
-      <li><a class="mobile-drawer__link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
       <li><a class="mobile-drawer__link" href="#ricerca" data-i18n="nav.research">Ricerca</a></li>
+      <li><a class="mobile-drawer__link" href="#didattica" data-i18n="nav.education">Didattica</a></li>
       <li><a class="mobile-drawer__link" href="#fondazione" data-i18n="nav.foundation">La Fondazione</a></li>
+      <li><a class="mobile-drawer__link" href="#visita" data-i18n="nav.visit">Visita</a></li>
     </ul>
     <div class="mobile-drawer__footer">
       <a href="#visita" class="btn btn--lime" data-i18n="nav.ctaVisit">Pianifica la visita</a>
-      <a href="proposta-restyling.html" class="btn btn--outline" data-i18n="nav.auditLink">Dossier restyling</a>
     </div>
   </div>
 
   <!-- ======================================================================
-       MAIN CONTENT — VISITOR-FIRST INTERNATIONAL MUSEUM HIERARCHY
-       1. Hero -> 2. Programma (Panoramic Gallery) -> 3. Plart Vision
-       -> 4. Collezione (Visual Strip + Atlas + 12 Uniform Works)
-       -> 5. Visita (Napoli & Torino) -> 6. Didattica (Equal Split + 4 Photos)
-       -> 7. Ricerca (Equal Split) -> 8. La Fondazione (Sedi, Governance & Rete)
+       MAIN CONTENT — COMPACT MUSEUM ARCHITECTURE
+       1. Hero -> 2. Programma & Mostre (incl. Plart Vision) -> 3. Collezione
+       -> 4. Centro di Ricerca -> 5. Didattica -> 6. La Fondazione e gli Spazi
+       -> 7. Visita, Sedi & Guida Digitale -> 8. FAQ -> 9. Newsletter
        ====================================================================== -->
   <main id="main">
 
@@ -171,60 +158,28 @@
       </div>
     </section>
 
-    <!-- 2. PROGRAMMA E MOSTRE (Expanding Panoramic Gallery + Archive List) -->
+    <!-- 2. PROGRAMMA E MOSTRE (Includes Plart Vision Immersive Gallery) -->
     <section class="section section--bordered" id="programma">
       <div class="container">
         <header class="section-head">
           <h2 class="section-title" data-i18n="program.title">Programma e Mostre</h2>
           <p class="section-subtitle" data-i18n="program.subtitle">
-            Esposizioni temporanee, dialoghi sul design, restauri aperti al pubblico e rassegne internazionali dal 2008 al 2026.
+            Esposizioni temporanee, galleria immersiva Plart Vision, restauri aperti al pubblico e rassegne internazionali dal 2008 al 2026.
           </p>
         </header>
 
         <div class="filter-bar" id="program-filters" role="group" aria-label="Filtra il programma"></div>
 
-        <!-- Expanding Panoramic Showcase for Featured Exhibitions -->
+        <!-- Expanding Panoramic Showcase (includes Plart Vision) -->
         <div class="pano-gallery" id="program-panoramic"></div>
 
         <!-- Editorial Archive Rows -->
         <div class="exhibition-list" id="program-list"></div>
+        <div class="archive-toggle-wrap" id="program-archive-toggle-wrap"></div>
       </div>
     </section>
 
-    <!-- 3. PLART VISION — IMMERSIVE DARK MULTIMEDIA CHAMBER (Elevated in Hierarchy) -->
-    <section class="section section--dark vision-section" id="plart-vision" data-surface="dark">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title" data-i18n="vision.title">Plart Vision</h2>
-          <p class="section-subtitle" data-i18n="vision.subtitle">
-            Il secolo della plastica in 100 metri quadrati di proiezioni ad alta definizione, suono multidirezionale, teche olografiche e catalogo digitale interattivo.
-          </p>
-        </header>
-
-        <div class="vision-grid">
-          <figure class="vision-visual" style="margin:0;">
-            <img id="vision-main-img" src="assets/images/vision-room.jpg" alt="Galleria multimediale immersiva Plart Vision con proiezioni sulle volte" loading="lazy">
-            <figcaption class="vision-visual__bar">
-              <span class="mono" id="vision-active-spec">Proiezione sincronizzata 360° · Audio direzionale</span>
-              <span class="mono">100 mq · Chiaia, Napoli</span>
-            </figcaption>
-          </figure>
-
-          <div class="vision-right-col">
-            <div class="vision-chapters" id="vision-chapters"></div>
-            <div class="vision-footer">
-              <p class="vision-credit" data-i18n="vision.credit">Galleria multimediale permanente realizzata con Capware Lab e il sostegno della Regione Campania.</p>
-              <a href="#visita" class="btn btn--lime">
-                <span data-i18n="vision.ctaTicket">Biglietto cumulativo €10</span>
-                <svg class="icon-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 10H16M11 5L16 10L11 15"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. LA COLLEZIONE PERMANENTE (Visual Strip + Polymer Atlas + 12 Uniform Works) -->
+    <!-- 3. LA COLLEZIONE PERMANENTE (Compact Quote + 12 Uniform Enriched Works) -->
     <section class="section section--subtle section--bordered" id="collezione">
       <div class="container">
         <header class="section-head">
@@ -242,49 +197,79 @@
           <div class="recognitions-mini" id="recognitions-list"></div>
         </div>
 
-        <!-- Horizontal Visual Strip ("Dentro il Museo — Percorso Visivo") -->
-        <div class="visual-strip-block" id="percorso-visivo">
-          <div class="strip-head">
-            <div>
-              <h3 data-i18n="collection.stripTitle">Dentro il Museo — Percorso Visivo</h3>
-              <p data-i18n="collection.stripHint">Scorri lateralmente per attraversare teche storiche, installazioni e icone del design.</p>
-            </div>
-            <div class="strip-controls">
-              <div class="strip-progress-track" aria-hidden="true">
-                <div class="strip-progress-fill" id="strip-progress"></div>
-              </div>
-              <button type="button" class="icon-btn" id="strip-prev" aria-label="Scorri a sinistra">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 4L7 10L13 16"/></svg>
-              </button>
-              <button type="button" class="icon-btn" id="strip-next" aria-label="Scorri a destra">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4L13 10L7 16"/></svg>
-              </button>
-            </div>
-          </div>
-          <div class="strip-track" id="visual-strip-track" tabindex="0" aria-label="Galleria fotografica orizzontale del Museo Plart"></div>
-        </div>
-
-        <!-- Interactive Chronological Polymer Atlas -->
-        <div class="polymer-atlas" id="atlante">
-          <div class="atlas-header">
-            <h3 data-i18n="collection.atlasTitle">Atlante Cronologico dei Polimeri</h3>
-            <p data-i18n="collection.atlasHint">Seleziona un materiale per scoprire formula, storia industriale e manufatti conservati in museo.</p>
-          </div>
-          <div class="polymer-rail" id="polymer-rail" role="tablist" aria-label="Cronologia dei polimeri"></div>
-          <div class="polymer-panel" id="polymer-panel" role="tabpanel" aria-live="polite"></div>
-        </div>
-
-        <!-- 12 Uniform Collection Works (Fixed 3-Column Grid — Zero Size Jump!) -->
-        <div class="atlas-header" id="opere" style="margin-bottom:1.25rem;">
+        <!-- 12 Uniform Collection Works (3-col Desktop / Swipe Carousel Mobile) -->
+        <div class="atlas-header" id="opere">
           <h3 data-i18n="collection.worksTitle">Opere e Nuclei Principali</h3>
+          <span class="works-mobile-hint mono" data-i18n="collection.swipeHint">Scorri lateralmente le opere →</span>
         </div>
         <div class="filter-bar" id="works-filters" role="group" aria-label="Filtra la collezione"></div>
         <div class="works-grid" id="works-grid"></div>
       </div>
     </section>
 
-    <!-- 5. VISITA IL MUSEO (Elevated right after Collection — Napoli + Torino!) -->
-    <section class="section section--bordered" id="visita">
+    <!-- 4. CENTRO DI RICERCA E LABORATORIO DI RESTAURO (Compact 50/50 Equal-Height Split) -->
+    <section class="section section--bordered" id="ricerca">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="research.title">Centro di Ricerca e Laboratorio di Restauro</h2>
+          <p class="section-subtitle" data-i18n="research.subtitle">
+            La plastica sembra indistruttibile, ma i polimeri storici sono tra i materiali più fragili dell'arte contemporanea. Dal 2008 il laboratorio del Plart sviluppa protocolli scientifici per la diagnostica e la conservazione.
+          </p>
+        </header>
+
+        <div class="research-split">
+          <div class="research-photo-block">
+            <div class="research-photo">
+              <img id="research-main-img" src="assets/images/lab-conservazione.jpg" alt="Restauratrice nel laboratorio scientifico di conservazione delle materie plastiche della Fondazione Plart" loading="lazy">
+            </div>
+            <article class="case-study-box">
+              <p class="case-study-box__meta" data-i18n="research.caseTitle">Caso studio recente · Aprile 2024</p>
+              <h3 class="case-study-box__title" data-i18n="research.caseHeading">Il restauro di «Crown Jewels» (1981) di Tony Cragg</h3>
+              <p class="case-study-box__body" data-i18n="research.caseBody"></p>
+              <p class="case-study-box__contact" data-i18n="research.caseContact"></p>
+            </article>
+          </div>
+
+          <div class="protocol-col">
+            <h3 class="protocol-col__title" data-i18n="research.protocolTitle">Protocollo di conservazione in 4 fasi</h3>
+            <div class="protocol-list" id="protocol-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DIDATTICA, SCUOLE E WORKSHOP (Compact 50/50 Equal-Height Split + 4 UNIQUE Photos) -->
+    <section class="section section--subtle section--bordered" id="didattica">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="education.title">Didattica, Scuole e Workshop</h2>
+          <p class="section-subtitle" data-i18n="education.subtitle">
+            Percorsi educativi interattivi per scuole di ogni ordine e grado, tirocini universitari e laboratori creativi dedicati al design, alla chimica dei polimeri e all'economia circolare.
+          </p>
+        </header>
+
+        <div class="filter-bar" id="edu-tabs" role="tablist" aria-label="Percorsi didattici"></div>
+        <div class="edu-shell" id="edu-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 6. LA FONDAZIONE E GLI SPAZI (Napoli, Torino Plartwo, CdA, Comitato & Rete Scientifica) -->
+    <section class="section section--bordered" id="fondazione">
+      <div class="container">
+        <header class="section-head">
+          <h2 class="section-title" data-i18n="foundation.title">La Fondazione e gli Spazi</h2>
+          <p class="section-subtitle" data-i18n="foundation.subtitle">
+            Nata a Napoli nel 2008 come hub per la creatività sostenibile, Fondazione Plart unisce conservazione museale, governance scientifica, rete internazionale e due sedi tra Napoli e Torino.
+          </p>
+        </header>
+
+        <div class="filter-bar" id="foundation-tabs" role="tablist" aria-label="Sezioni della Fondazione"></div>
+        <div id="foundation-panel" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 7. VISITA IL MUSEO, SEDI E GUIDA DIGITALE -->
+    <section class="section section--subtle section--bordered" id="visita">
       <div class="container">
         <header class="section-head">
           <h2 class="section-title" data-i18n="visit.title">Visita il Museo</h2>
@@ -336,83 +321,36 @@
         </div>
 
         <div class="visit-lower-grid">
-          <div>
-            <h3 style="font-size:var(--text-h3);font-weight:800;margin-bottom:0.5rem;" data-i18n="visit.gettingThereTitle">Sedi e Come Arrivare</h3>
+          <div class="visit-lower-col">
+            <div class="visit-lower-col__head">
+              <h3 data-i18n="visit.gettingThereTitle">Sedi e Come Arrivare</h3>
+              <p data-i18n="visit.gettingThereDesc">Collegamenti pubblici e parcheggi per raggiungere Napoli e Torino.</p>
+            </div>
             <div class="transit-list" id="transit-list"></div>
           </div>
 
-          <div>
-            <h3 style="font-size:var(--text-h3);font-weight:800;margin-bottom:0.5rem;" data-i18n="visit.guideTitle">Guida Digitale del Museo</h3>
-            <p style="font-size:var(--text-sm);color:var(--ink-secondary);" data-i18n="visit.guideDesc"></p>
+          <div class="visit-lower-col">
+            <div class="visit-lower-col__head">
+              <h3 data-i18n="visit.guideTitle">Guida Digitale del Museo</h3>
+              <p data-i18n="visit.guideDesc">Esplora le tappe principali del percorso prima, durante e dopo la visita direttamente dal web.</p>
+            </div>
             <div class="guide-stops" id="digital-guide-stops"></div>
           </div>
         </div>
-
-        <div class="faq-section">
-          <h3 data-i18n="visit.faqTitle">Domande frequenti</h3>
-          <div class="faq-list" id="faq-list"></div>
-        </div>
       </div>
     </section>
 
-    <!-- 6. DIDATTICA, SCUOLE E WORKSHOP (50/50 Equal-Height Split + 4 UNIQUE Photos) -->
-    <section class="section section--subtle section--bordered" id="didattica">
+    <!-- 8. DOMANDE FREQUENTI (All Closed by Default) -->
+    <section class="section section--bordered" id="faq">
       <div class="container">
         <header class="section-head">
-          <h2 class="section-title" data-i18n="education.title">Didattica, Scuole e Workshop</h2>
-          <p class="section-subtitle" data-i18n="education.subtitle">
-            Percorsi educativi interattivi per scuole di ogni ordine e grado, tirocini universitari e laboratori creativi dedicati al design, alla chimica dei polimeri e all'economia circolare.
+          <h2 class="section-title" data-i18n="visit.faqTitle">Domande frequenti</h2>
+          <p class="section-subtitle" data-i18n="visit.faqSubtitle">
+            Informazioni pratiche su biglietteria, convenzioni Artecard, sedi di Napoli e Torino, durata della visita e affitto spazi.
           </p>
         </header>
 
-        <div class="filter-bar" id="edu-tabs" role="tablist" aria-label="Percorsi didattici"></div>
-        <div class="edu-shell" id="edu-panel" role="tabpanel" aria-live="polite"></div>
-      </div>
-    </section>
-
-    <!-- 7. CENTRO DI RICERCA E LABORATORIO DI RESTAURO (50/50 Equal-Height Split) -->
-    <section class="section section--bordered" id="ricerca">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title" data-i18n="research.title">Centro di Ricerca e Laboratorio di Restauro</h2>
-          <p class="section-subtitle" data-i18n="research.subtitle">
-            La plastica sembra indistruttibile, ma i polimeri storici sono tra i materiali più fragili dell'arte contemporanea. Dal 2008 il laboratorio del Plart sviluppa protocolli scientifici per la diagnostica e la conservazione.
-          </p>
-        </header>
-
-        <div class="research-split">
-          <div class="research-photo-block">
-            <div class="research-photo">
-              <img id="research-main-img" src="assets/images/lab-conservazione.jpg" alt="Restauratrice nel laboratorio scientifico di conservazione delle materie plastiche della Fondazione Plart" loading="lazy">
-            </div>
-            <article class="case-study-box">
-              <p class="case-study-box__meta" data-i18n="research.caseTitle">Caso studio recente · Aprile 2024</p>
-              <h3 class="case-study-box__title" data-i18n="research.caseHeading">Il restauro di «Crown Jewels» (1981) di Tony Cragg</h3>
-              <p class="case-study-box__body" data-i18n="research.caseBody"></p>
-              <p class="case-study-box__contact" data-i18n="research.caseContact"></p>
-            </article>
-          </div>
-
-          <div class="protocol-col">
-            <h3 class="protocol-col__title" data-i18n="research.protocolTitle">Protocollo di conservazione in 4 fasi</h3>
-            <div class="protocol-list" id="protocol-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. LA FONDAZIONE, SEDI (NAPOLI & TORINO), GOVERNANCE & RETE SCIENTIFICA -->
-    <section class="section section--subtle section--bordered" id="fondazione">
-      <div class="container">
-        <header class="section-head">
-          <h2 class="section-title" data-i18n="foundation.title">La Fondazione e gli Spazi</h2>
-          <p class="section-subtitle" data-i18n="foundation.subtitle">
-            Nata a Napoli nel 2008 come hub per la creatività sostenibile, Fondazione Plart unisce conservazione museale, governance scientifica, rete internazionale e due sedi tra Napoli e Torino.
-          </p>
-        </header>
-
-        <div class="filter-bar" id="foundation-tabs" role="tablist" aria-label="Sezioni della Fondazione"></div>
-        <div id="foundation-panel" role="tabpanel" aria-live="polite"></div>
+        <div class="faq-list" id="faq-list"></div>
       </div>
     </section>
 
@@ -450,7 +388,7 @@
   </main>
 
   <!-- ======================================================================
-       INSTITUTIONAL FOOTER (Sede Napoli + Sede Torino + Plart Vision + Contatti)
+       INSTITUTIONAL FOOTER (Sede Napoli + Sede Torino + Plart Vision + Contatti + Area Stampa)
        ====================================================================== -->
   <footer class="site-footer" data-surface="dark">
     <div class="container">
@@ -491,7 +429,6 @@
             <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="press" data-i18n="footer.pressArea">Area stampa &amp; Press kit</button></li>
             <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="regulation" data-i18n="footer.regulation">Regolamento di visita</button></li>
             <li><button type="button" style="background:none;border:0;padding:0;color:inherit;text-align:left;" data-open-info="privacy" data-i18n="footer.privacy">Privacy e Cookie Policy</button></li>
-            <li style="margin-top:0.6rem;"><a href="proposta-restyling.html" style="color:var(--plart-lime);font-weight:700;" data-i18n="footer.auditDossier">Dossier Audit &amp; Proposta Restyling</a></li>
           </ul>
         </div>
       </div>
@@ -509,7 +446,13 @@
   <dialog class="plart-dialog" id="detail-dialog" aria-labelledby="detail-dialog-title">
     <div class="dialog-shell">
       <div class="dialog-header">
-        <span class="dialog-header__title" id="detail-dialog-title">Scheda</span>
+        <div class="dialog-header__left">
+          <button type="button" class="btn-back-search" id="detail-back-search" hidden>
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 10H5M9 5L4 10L9 15"/></svg>
+            <span data-i18n="search.backToSearch">Torna alla ricerca</span>
+          </button>
+          <span class="dialog-header__title" id="detail-dialog-title">Scheda</span>
+        </div>
         <button type="button" class="icon-btn" data-close-dialog aria-label="Chiudi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
         </button>
@@ -518,17 +461,17 @@
     </div>
   </dialog>
 
-  <dialog class="plart-dialog" id="search-dialog" aria-labelledby="search-dialog-title">
+  <dialog class="plart-dialog plart-dialog--search" id="search-dialog" aria-labelledby="search-dialog-title">
     <div class="dialog-shell">
-      <div class="dialog-header">
+      <div class="dialog-header dialog-header--search">
         <span class="dialog-header__title" id="search-dialog-title" data-i18n="nav.searchLabel">Cerca nel museo</span>
-        <button type="button" class="icon-btn" data-close-dialog aria-label="Chiudi">
+        <button type="button" class="icon-btn icon-btn--search-close" data-close-dialog aria-label="Chiudi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>
         </button>
       </div>
       <div class="dialog-body">
         <label class="sr-only" for="global-search-input">Cerca</label>
-        <input type="search" id="global-search-input" class="field-control" autocomplete="off" placeholder="Cerca opere, polimeri, mostre, sedi (Napoli/Torino) o informazioni di visita...">
+        <input type="search" id="global-search-input" class="field-control search-input" autocomplete="off" placeholder="Cerca opere, mostre, Plart Vision, sedi (Napoli/Torino) o info di visita...">
         <div class="search-results" id="search-results" role="region" aria-live="polite"></div>
       </div>
     </div>
@@ -579,8 +522,6 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>

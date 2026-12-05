@@ -1,6 +1,6 @@
 /* ==========================================================================
    FONDAZIONE PLART — VERIFIED BILINGUAL MUSEUM DATASET (IT / EN)
-   36 unique official photographs from fondazioneplart.it — ZERO duplicates.
+   Every image path is unique — ZERO duplicates across the entire site.
    ========================================================================== */
 
 window.PLART_DATA = {
@@ -8,8 +8,6 @@ window.PLART_DATA = {
     it: {
       skipLink: "Vai al contenuto principale",
       nav: {
-        press: "Area stampa",
-        auditLink: "Dossier restyling",
         addressShort: "Napoli · Via Martucci 48 | Torino · Via Cigna 112",
         foundation: "La Fondazione",
         foundationSub: [
@@ -19,13 +17,7 @@ window.PLART_DATA = {
           { label: "Rete Scientifica e Collaborazioni", href: "#fondazione", tab: "rete", desc: "PHEA, CNR, atenei, accademie e musei internazionali" }
         ],
         collection: "Collezione",
-        collectionSub: [
-          { label: "Percorso Visivo nel Museo", href: "#percorso-visivo", desc: "Galleria orizzontale attraverso sale, teche e installazioni" },
-          { label: "Atlante dei Polimeri (1855–Oggi)", href: "#atlante", desc: "Bois durci, celluloide, bachelite, acrilici e poliuretano" },
-          { label: "Opere e Nuclei Principali (12 opere)", href: "#opere", desc: "Design Radicale, Plastiche Storiche, Arte e Design Anonimo" }
-        ],
         program: "Programma",
-        vision: "Plart Vision",
         visit: "Visita",
         education: "Didattica",
         research: "Ricerca",
@@ -58,8 +50,9 @@ window.PLART_DATA = {
             id: "vision",
             tag: "Galleria Immersiva · 100 mq",
             title: "Plart Vision — Il secolo della plastica",
-            detail: "Proiezioni HD, teche olografiche e racconto interattivo sulla sostenibilità.",
-            href: "#plart-vision"
+            detail: "Integrata nel programma permanente: proiezioni HD, teche olografiche e sostenibilità.",
+            href: "#programma",
+            panoId: "plart-vision-perm"
           },
           {
             id: "collezione",
@@ -72,10 +65,11 @@ window.PLART_DATA = {
       },
       program: {
         title: "Programma e Mostre",
-        subtitle: "Esposizioni temporanee, dialoghi sul design, restauri aperti al pubblico e rassegne internazionali dal 2008 al 2026.",
+        subtitle: "Esposizioni temporanee, galleria immersiva Plart Vision, restauri aperti al pubblico e rassegne internazionali dal 2008 al 2026.",
         filters: {
           all: "Tutto il programma",
           "2026": "Stagione 2026",
+          vision: "Plart Vision",
           mostra: "Mostre",
           restauro: "Restauri & Ricerca",
           archivio: "Archivio storico"
@@ -84,24 +78,17 @@ window.PLART_DATA = {
         curatorLabel: "Curatela / Direzione",
         partnersLabel: "Partner e Patrocini",
         venueLabel: "Sede",
-        panoHint: "Passa o clicca su una mostra per espanderla"
-      },
-      vision: {
-        title: "Plart Vision",
-        subtitle: "Il secolo della plastica in 100 metri quadrati di proiezioni ad alta definizione, suono multidirezionale, teche olografiche e catalogo digitale interattivo.",
-        credit: "Galleria multimediale permanente realizzata con Capware Lab e il sostegno della Regione Campania.",
-        ctaTicket: "Biglietto cumulativo €10"
+        panoHint: "Passa o clicca su una mostra per espanderla",
+        showArchive: "Mostra tutto l'archivio",
+        hideArchive: "Riduci archivio"
       },
       collection: {
         title: "La Collezione Permanente",
         subtitle: "Frutto di decenni di ricerca di Maria Pia Incutti e Salvatore Paliotto, la raccolta mette in dialogo il design anonimo del quotidiano con i capolavori del Radical Design e dell'arte contemporanea.",
         quote: "«La collezione consente di stabilire rapporti e relazioni fruttuose, dal punto di vista storico-critico, fra ambiti apparentemente distanti: l'artigianato e l'arte da un lato, la produzione industriale dall'altro.»",
         quoteAuthor: "Renato De Fusco, storico dell'architettura e del design (2014)",
-        stripTitle: "Dentro il Museo — Percorso Visivo",
-        stripHint: "Scorri lateralmente per attraversare teche storiche, installazioni e icone del design.",
-        atlasTitle: "Atlante Cronologico dei Polimeri",
-        atlasHint: "Seleziona un materiale per scoprire formula, storia industriale e manufatti conservati in museo.",
         worksTitle: "Opere e Nuclei Principali",
+        swipeHint: "Scorri lateralmente le opere →",
         filters: {
           all: "Tutte le sezioni (12)",
           radicale: "Design Radicale",
@@ -130,7 +117,9 @@ window.PLART_DATA = {
         guideTitle: "Guida Digitale del Museo",
         guideDesc: "Esplora le tappe principali del percorso prima, durante e dopo la visita direttamente dal web.",
         gettingThereTitle: "Sedi e Come Arrivare",
-        faqTitle: "Domande frequenti"
+        gettingThereDesc: "Collegamenti pubblici, parcheggi e coordinate per raggiungere la sede di Napoli e il polo di Torino.",
+        faqTitle: "Domande frequenti",
+        faqSubtitle: "Informazioni pratiche su biglietteria, convenzioni Artecard, sedi di Napoli e Torino, durata della visita e affitto spazi."
       },
       education: {
         title: "Didattica, Scuole e Workshop",
@@ -186,13 +175,13 @@ window.PLART_DATA = {
         pressArea: "Area stampa & Press kit",
         regulation: "Regolamento di visita",
         privacy: "Privacy e Cookie Policy",
-        auditDossier: "Dossier Audit & Proposta Restyling",
         rights: "© 2026 Fondazione Plart · Tutti i diritti riservati"
       },
       search: {
-        placeholder: "Cerca opere, polimeri, mostre, sedi (Napoli/Torino) o informazioni di visita...",
-        empty: "Digita una parola chiave (es. Gufram, Grafton, Valentine, Bachelite, Torino, BEFORE, biglietti).",
-        noResults: "Nessun risultato trovato. Prova con «bachelite», «Cactus», «Torino», «sax» o «orari»."
+        placeholder: "Cerca opere, mostre, Plart Vision, sedi (Napoli/Torino) o info di visita...",
+        empty: "Digita una parola chiave (es. Gufram, Grafton, Valentine, Plart Vision, Torino, BEFORE, biglietti).",
+        noResults: "Nessun risultato trovato. Prova con «Cactus», «Plart Vision», «Torino», «sax» o «orari».",
+        backToSearch: "Torna alla ricerca"
       },
       forms: {
         bookingTitle: "Prenotazione gruppi, scuole o laboratori",
@@ -205,8 +194,6 @@ window.PLART_DATA = {
     en: {
       skipLink: "Skip to main content",
       nav: {
-        press: "Press Area",
-        auditLink: "Redesign Dossier",
         addressShort: "Naples · Via Martucci 48 | Turin · Via Cigna 112",
         foundation: "Foundation",
         foundationSub: [
@@ -216,13 +203,7 @@ window.PLART_DATA = {
           { label: "Scientific Network & Collaborations", href: "#fondazione", tab: "rete", desc: "PHEA, CNR, universities, academies & partner museums" }
         ],
         collection: "Collection",
-        collectionSub: [
-          { label: "Inside the Museum — Visual Journey", href: "#percorso-visivo", desc: "Horizontal gallery across halls, vitrines, and installations" },
-          { label: "Polymer Atlas (1855–Today)", href: "#atlante", desc: "Bois durci, celluloid, Bakelite, acrylics & polyurethane" },
-          { label: "Key Works & Holdings (12 pieces)", href: "#opere", desc: "Radical Design, Historic Plastics, Contemporary & Anonymous" }
-        ],
         program: "What's On",
-        vision: "Plart Vision",
         visit: "Visit",
         education: "Education",
         research: "Research",
@@ -255,8 +236,9 @@ window.PLART_DATA = {
             id: "vision",
             tag: "Immersive Gallery · 100 sqm",
             title: "Plart Vision — The Plastic Century",
-            detail: "HD projections, holographic vitrines, and interactive sustainability storytelling.",
-            href: "#plart-vision"
+            detail: "Integrated into the program: HD projections, holographic vitrines, and sustainability.",
+            href: "#programma",
+            panoId: "plart-vision-perm"
           },
           {
             id: "collezione",
@@ -269,10 +251,11 @@ window.PLART_DATA = {
       },
       program: {
         title: "Program & Exhibitions",
-        subtitle: "Temporary exhibitions, design dialogues, public conservation projects, and international conferences from 2008 to 2026.",
+        subtitle: "Temporary exhibitions, the Plart Vision immersive gallery, public conservation projects, and international conferences from 2008 to 2026.",
         filters: {
           all: "All programs",
           "2026": "2026 Season",
+          vision: "Plart Vision",
           mostra: "Exhibitions",
           restauro: "Conservation",
           archivio: "Archive"
@@ -281,24 +264,17 @@ window.PLART_DATA = {
         curatorLabel: "Curated / Directed by",
         partnersLabel: "Partners & Patronage",
         venueLabel: "Venue",
-        panoHint: "Hover or select an exhibition slice to expand"
-      },
-      vision: {
-        title: "Plart Vision",
-        subtitle: "The Century of Plastics inside 100 square meters of high-definition projections, directional spatial audio, holographic display cases, and an interactive digital catalog.",
-        credit: "Permanent multimedia gallery produced with Capware Lab and supported by Regione Campania.",
-        ctaTicket: "Combined ticket €10"
+        panoHint: "Hover or select an exhibition slice to expand",
+        showArchive: "Show full archive",
+        hideArchive: "Collapse archive"
       },
       collection: {
         title: "The Permanent Collection",
         subtitle: "Built through decades of international scouting by Maria Pia Incutti and Salvatore Paliotto, pairing everyday anonymous design with icons of Radical Design and contemporary art.",
         quote: "“The collection builds fruitful historical and critical relationships between seemingly distant realms: craftsmanship and art on one side, industrial production on the other.”",
         quoteAuthor: "Renato De Fusco, historian of architecture and design (2014)",
-        stripTitle: "Inside the Museum — Visual Journey",
-        stripHint: "Glide sideways through historic vitrines, sculptural design, and site-specific installations.",
-        atlasTitle: "Chronological Polymer Atlas",
-        atlasHint: "Select a material to inspect its chemistry, industrial breakthrough, and collection highlights.",
         worksTitle: "Key Works & Holdings",
+        swipeHint: "Swipe works sideways →",
         filters: {
           all: "All sections (12)",
           radicale: "Radical Design",
@@ -327,7 +303,9 @@ window.PLART_DATA = {
         guideTitle: "Digital Museum Guide",
         guideDesc: "Preview the main stops of the exhibition directly in the browser.",
         gettingThereTitle: "Venues & Getting Here",
-        faqTitle: "Frequently Asked Questions"
+        gettingThereDesc: "Public transit, parking options, and directions for both Naples and Turin venues.",
+        faqTitle: "Frequently Asked Questions",
+        faqSubtitle: "Practical answers on admission tickets, Campania Artecard, Naples & Turin venues, visit duration, and venue rentals."
       },
       education: {
         title: "Education, Schools & Workshops",
@@ -383,13 +361,13 @@ window.PLART_DATA = {
         pressArea: "Press Area & Media Kit",
         regulation: "Visitor Guidelines",
         privacy: "Privacy & Cookie Policy",
-        auditDossier: "UX Audit & Redesign Proposal",
         rights: "© 2026 Fondazione Plart · All rights reserved"
       },
       search: {
-        placeholder: "Search artworks, polymers, exhibitions, venues (Naples/Turin), or visitor info...",
-        empty: "Try typing a keyword (e.g. Gufram, Grafton, Valentine, Bakelite, Turin, BEFORE, tickets).",
-        noResults: "No matching records found. Try «Bakelite», «Cactus», «Turin», «sax», or «hours»."
+        placeholder: "Search artworks, exhibitions, Plart Vision, venues (Naples/Turin), or visitor info...",
+        empty: "Try typing a keyword (e.g. Gufram, Grafton, Valentine, Plart Vision, Turin, BEFORE, tickets).",
+        noResults: "No matching records found. Try «Cactus», «Plart Vision», «Turin», «sax», or «hours».",
+        backToSearch: "Back to search"
       },
       forms: {
         bookingTitle: "Group, School & Workshop Reservation",
@@ -401,7 +379,7 @@ window.PLART_DATA = {
     }
   },
 
-  /* 8 Exhibitions — 8 UNIQUE Images */
+  /* 9 Exhibitions (4 panoramic slices incl. Plart Vision + 5 archive rows) — UNIQUE Images */
   exhibitions: [
     {
       id: "before-2026",
@@ -422,6 +400,27 @@ window.PLART_DATA = {
       altEn: "Sculptural white thermoformed polymer ribbon chair symbolizing Italian design research at Fondazione Plart",
       summaryIt: "Rassegna per i 18 anni della Fondazione: tre dialoghi sul passaggio generazionale tra grandi maestri e progettisti contemporanei — Anna Gili su Alessandro Mendini, Raffaella Mangiarotti su Marco Zanuso e Francesco Trabucco, Lorenzo Damiani su Achille Castiglioni.",
       summaryEn: "Celebrating 18 years of Fondazione Plart: a trilogy of dialogues tracing generational lineages between Italian design masters and contemporary authors — Anna Gili on Alessandro Mendini, Raffaella Mangiarotti on Marco Zanuso and Francesco Trabucco, and Lorenzo Damiani on Achille Castiglioni."
+    },
+    {
+      id: "plart-vision-perm",
+      year: "2026",
+      categories: ["2026", "vision", "mostra"],
+      panoramic: true,
+      isVision: true,
+      dateIt: "Permanente · 100 mq",
+      dateEn: "Permanent · 100 sqm",
+      statusIt: "Galleria Immersiva",
+      statusEn: "Immersive Gallery",
+      venue: "Museo Plart, Napoli (interno percorso)",
+      titleIt: "Plart Vision — Il secolo della plastica",
+      titleEn: "Plart Vision — The Plastic Century",
+      curator: "Fondazione Plart · Capware Lab",
+      partners: "Regione Campania · Capware Lab",
+      image: "assets/images/vision-room.jpg",
+      altIt: "Galleria multimediale immersiva Plart Vision con proiezioni HD ad alta definizione sulle volte ottocentesche",
+      altEn: "Plart Vision immersive multimedia gallery with 360-degree HD projections across 19th-century vaults",
+      summaryIt: "Cento metri quadrati di proiezioni sincrone ad alta definizione, suono multidirezionale, teche olografiche e catalogo digitale interattivo: dalla nascita dei primi polimeri alle nuove frontiere delle bioplastiche e dell'economia circolare.",
+      summaryEn: "One hundred square meters of synchronized HD projections, spatial audio, holographic vitrines, and interactive digital catalog: from early synthetic polymers to circular bioplastic futures."
     },
     {
       id: "rivita-2026",
@@ -467,7 +466,7 @@ window.PLART_DATA = {
       id: "ai-design-2024",
       year: "2024–2025",
       categories: ["mostra", "archivio"],
-      panoramic: true,
+      panoramic: false,
       dateIt: "28 Novembre 2024 – 1° Marzo 2025",
       dateEn: "28 November 2024 – 1 March 2025",
       statusIt: "Mostra PNRR · UE",
@@ -565,12 +564,12 @@ window.PLART_DATA = {
     }
   ],
 
-  /* Plart Vision — 3 UNIQUE Images */
+  /* Plart Vision Chapters (shown inside Plart Vision modal) — UNIQUE Images */
   visionChapters: [
     {
       id: "ch1",
       num: "01",
-      image: "assets/images/vision-room.jpg",
+      image: "assets/images/strip-led.jpg",
       titleIt: "La volta immersiva: il secolo della plastica",
       titleEn: "The Immersive Vault: The Plastic Century",
       descIt: "Proiezioni parietali ad alta definizione avvolgono le volte ottocentesche di Via Martucci con luce, colore e voci d'archivio: dall'Ottocento della Parkesina e della Celluloide alla rivoluzione pop del Novecento.",
@@ -599,149 +598,6 @@ window.PLART_DATA = {
       descEn: "Plart Vision confronts the single-use plastic crisis directly, distinguishing disposable waste from plastic designed to endure as cultural heritage, while presenting regenerative biopolymer frontiers.",
       specIt: "Sostenibilità · Economia circolare · Produzione Capware Lab",
       specEn: "Sustainability · Circular economy · Capware Lab production"
-    }
-  ],
-
-  /* Horizontal Visual Strip "Dentro il Museo" — 5 UNIQUE Images */
-  visualStrip: [
-    {
-      id: "strip-1",
-      image: "assets/images/strip-teche.jpg",
-      year: "1855–1960",
-      titleIt: "Sala delle Teche Storiche",
-      titleEn: "Historic Vitrines Gallery",
-      captionIt: "L'allestimento ipogeo di Via Martucci 48 tra volte ottocentesche e oltre 2.000 manufatti (Foto © Maria Covino).",
-      captionEn: "The vaulted underground halls of Via Martucci 48 housing over 2,000 artifacts (Photo © Maria Covino)."
-    },
-    {
-      id: "strip-2",
-      image: "assets/images/strip-firebird.jpg",
-      studio: true,
-      year: "1993",
-      titleIt: "Accendigas Firebird — Guido Venturini",
-      titleEn: "Firebird Gas Lighter — Guido Venturini",
-      captionIt: "Prodotto da Alessi (Centro Studi Alessi) in polimetilmetacrilato e alluminio: ironia pop del design italiano anni '90.",
-      captionEn: "Produced by Alessi in PMMA and aluminum: playful icon of 1990s Italian domestic design."
-    },
-    {
-      id: "strip-3",
-      image: "assets/images/strip-terrazza.jpg",
-      year: "Site-specific",
-      titleIt: "Sussurro del Mondo — Terrazza di Chiaia",
-      titleEn: "Sussurro del Mondo — Chiaia Terrace",
-      captionIt: "Installazioni contemporanee che estendono il dialogo tra materia naturale e architettura fin sopra il lucernario del museo.",
-      captionEn: "Site-specific contemporary installations extending the dialogue between organic matter and architecture above the museum skylight."
-    },
-    {
-      id: "strip-4",
-      image: "assets/images/strip-led.jpg",
-      year: "Media Art",
-      titleIt: "Luce, Colore e Sperimentazione Digitale",
-      titleEn: "Light, Color & Digital Experimentation",
-      captionIt: "Dalle ricerche ottiche di Bruno Munari alle matrici luminose e alle installazioni interattive contemporanee.",
-      captionEn: "From Bruno Munari's optical research to contemporary LED arrays and interactive media installations."
-    },
-    {
-      id: "strip-5",
-      image: "assets/images/strip-upcycling.jpg",
-      year: "Upcycling",
-      titleIt: "Nuove Vite della Materia Plastica",
-      titleEn: "New Lives for Plastic Matter",
-      captionIt: "Progetti di riuso creativo, affido culturale e trasformazione estetica dei polimeri recuperati.",
-      captionEn: "Creative upcycling, cultural stewardship, and aesthetic transformation of reclaimed polymers."
-    }
-  ],
-
-  polymers: [
-    {
-      id: "bois-durci",
-      year: "1855",
-      nameIt: "Bois Durci",
-      nameEn: "Bois Durci",
-      formula: "Cellulosa + Albumina",
-      originIt: "Brevettato a Parigi da François Charles Lepage nel 1855.",
-      originEn: "Patented in Paris by François Charles Lepage in 1855.",
-      descIt: "Uno dei primissimi termoplastici naturali: polvere finissima di legno pregiato impastata con albumina e pressata a caldo in stampi metallici. Al Plart è documentato in rari medaglioni a rilievo, cornici e cofanetti ottocenteschi.",
-      descEn: "One of the earliest natural thermoplastics: fine hardwood sawdust bound with albumen and hot-pressed in steel molds. Documented at Plart through rare 19th-century relief medallions, frames, and boxes.",
-      piecesIt: "Medaglioni ritratto, cofanetti da scrittoio, cornici vittoriane",
-      piecesEn: "Portrait medallions, desk caskets, Victorian frames",
-      conservationIt: "Sensibile a escursioni igrometriche; conservato a 45–50% UR costante.",
-      conservationEn: "Sensitive to humidity fluctuations; maintained at stable 45–50% RH."
-    },
-    {
-      id: "celluloide",
-      year: "1862–1870",
-      nameIt: "Parkesina & Celluloide",
-      nameEn: "Parkesine & Celluloid",
-      formula: "[C₆H₇O₂(NO₃)₃]ₙ",
-      originIt: "Alexander Parkes (1862) e i fratelli John & Isaiah Hyatt (1870).",
-      originEn: "Alexander Parkes (1862) and John & Isaiah Hyatt (1870).",
-      descIt: "Prima plastica semisintetica a base di nitrato di cellulosa plastificato con canfora. Nata per sostituire avorio, tartaruga e corallo, inaugurò la democratizzazione degli accessori personali e dà il nome a una delle sale principali del Plart.",
-      descEn: "The first semi-synthetic plastic derived from cellulose nitrate and camphor. Created to emulate ivory, tortoiseshell, and coral, it democratized personal accessories and names one of Plart's main halls.",
-      piecesIt: "Fisarmoniche madreperlate, pettini scolpiti, bracciali Art Déco, trousse",
-      piecesEn: "Mother-of-pearl accordions, carved combs, Art Deco bangles, vanity sets",
-      conservationIt: "Soggetta a rilascio di ossidi di azoto: monitoraggio chimico e ventilazione dedicata in teca.",
-      conservationEn: "Prone to nitrogen oxide off-gassing: requires chemical monitoring and ventilated vitrines."
-    },
-    {
-      id: "bachelite",
-      year: "1907",
-      nameIt: "Bachelite (Resina Fenolica)",
-      nameEn: "Bakelite (Phenolic Resin)",
-      formula: "(C₆H₆O · CH₂O)ₙ",
-      originIt: "Inventata da Leo Hendrik Baekeland nel 1907 — la prima plastica 100% sintetica.",
-      originEn: "Invented by Leo Hendrik Baekeland in 1907 — the first fully synthetic plastic.",
-      descIt: "Termoindurente, isolante elettrica, scolpibile in tinte marmorizzate ambra, bordeaux e nero lucido. Ha plasmato l'estetica industriale degli anni '20 e '30: apparecchi radio, telefoni, calcolatrici, set da scrivania e gioielli geometrici.",
-      descEn: "Thermoset, electrically insulating, and cast in glowing marbled amber, burgundy, and jet black. It defined 1920s–30s industrial aesthetics across tabletop radios, telephones, adding machines, and deskware.",
-      piecesIt: "Radio Ekco AD65 (1934), calcolatrice Torpedo, set da scrivania Catalin",
-      piecesEn: "Ekco AD65 radio (1934), Torpedo adding machine, Catalin desk sets",
-      conservationIt: "Strutturalmente rigida ma fragile agli urti e fotosensibile: illuminazione LED filtrata UV.",
-      conservationEn: "Structurally rigid yet impact-fragile and light-sensitive: displayed under UV-filtered LED."
-    },
-    {
-      id: "acrilici",
-      year: "1930–1955",
-      nameIt: "Acrilici, PVC & Polistirene",
-      nameEn: "Acrylics, PVC & Polystyrene",
-      formula: "(C₅O₂H₈)ₙ / (C₂H₃Cl)ₙ",
-      originIt: "L'esplosione petrolchimica e la trasparenza del PMMA (Plexiglas) dal 1933.",
-      originEn: "The petrochemical surge and crystal transparency of PMMA (Plexiglas) from 1933.",
-      descIt: "Trasparenza ottica, leggerezza estrema e colore saturo portano la plastica nella musica e nella vita domestica del dopoguerra: dal leggendario sax Grafton in acrilico ai dischi illustrati Vogue e ai complementi d'arredo.",
-      descEn: "Optical clarity, featherlight form, and vivid pigment brought plastics into music and postwar homes: from the legendary Grafton acrylic saxophone to Vogue picture records and lighting.",
-      piecesIt: "Sax contralto Grafton (1950), Vogue Picture Record (1946), lampade e borse",
-      piecesEn: "Grafton alto saxophone (1950), Vogue Picture Record (1946), lamps & bags",
-      conservationIt: "Prevenzione della migrazione di plastificanti nel PVC e controllo delle micro-fratture nel PMMA.",
-      conservationEn: "Mitigating plasticizer migration in PVC and preventing stress crazing in PMMA."
-    },
-    {
-      id: "poliuretano",
-      year: "1966–1979",
-      nameIt: "Poliuretano & Design Radicale",
-      nameEn: "Polyurethane & Radical Design",
-      formula: "[-R-NH-CO-O-R'-O-CO-NH-]ₙ",
-      originIt: "Rivoluzione delle schiume espanse flessibili e rivestimento Guflac negli anni '60–'70.",
-      originEn: "The 1960s–70s revolution in flexible polyurethane foams and Guflac coatings.",
-      descIt: "La plastica diventa ironia, scultura morbida e manifesto contro-culturale. Il Plart custodisce rari prototipi originali Gufram firmati da Studio65, Drocco e Mello, Ceretti-Derossi-Rosso, Piero Gilardi e Franco Mello, accanto all'ABS pop di Sottsass.",
-      descEn: "Plastic turns into irony, soft sculpture, and countercultural manifesto. Plart preserves rare original Gufram prototypes by Studio65, Drocco & Mello, Ceretti-Derossi-Rosso, Piero Gilardi, and Franco Mello alongside Sottsass's pop ABS.",
-      piecesIt: "Cactus (1972), Pratone (1971), Capitello, Olivetti Valentine (1968), Lampada Tucano",
-      piecesEn: "Cactus (1972), Pratone (1971), Capitello, Olivetti Valentine (1968), Tucano Lamp",
-      conservationIt: "Polimero tra i più vulnerabili all'ossidazione: il Plart è centro pilota europeo per il consolidamento delle schiume.",
-      conservationEn: "Among the most oxidation-prone polymers: Plart serves as a European pilot hub for foam stabilization."
-    },
-    {
-      id: "bioplastiche",
-      year: "1981–2026",
-      nameIt: "Arte Contemporanea & Bioplastiche",
-      nameEn: "Contemporary Art & Bioplastics",
-      formula: "(C₃H₄O₂)ₙ · PLA / PHA",
-      originIt: "Dal recupero scultoreo di Tony Cragg fino al design generativo e ai biopolimeri circolari.",
-      originEn: "From Tony Cragg's found-plastic assemblages to generative design and circular biopolymers.",
-      descIt: "La plastica contemporanea si interroga sul proprio impatto ambientale: dalle sculture-manifesto di Cragg, Steinbach, Baj, Branzi, Dalisi e La Pietra fino alle architetture indossabili di Zaha Hadid e ai biopolimeri di Plart Vision.",
-      descEn: "Contemporary plastic confronts its ecological footprint: from manifesto works by Cragg, Steinbach, Baj, Branzi, Dalisi, and La Pietra to Zaha Hadid's polymer footwear and Plart Vision's biopolymers.",
-      piecesIt: "Crown Jewels (Tony Cragg, 1981), Zaha Hadid × Melissa, Studio Formafantasma",
-      piecesEn: "Crown Jewels (Tony Cragg, 1981), Zaha Hadid × Melissa, Studio Formafantasma",
-      conservationIt: "Ricerca congiunta con CNR, Politecnico di Torino e PHEA su durabilità e ciclo di vita dei biopolimeri.",
-      conservationEn: "Joint research with CNR, Politecnico di Torino, and PHEA on biopolymer lifecycles and conservation."
     }
   ],
 
